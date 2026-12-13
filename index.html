@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="My Coffee">
+  <meta name="theme-color" content="#3B2314">
+  <title>My Coffee — Calculadora, Timers, Guia &amp; Anotações</title>
+
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png">
+  <link rel="apple-touch-icon" sizes="152x152" href="icons/apple-touch-icon-152x152.png">
+  <link rel="apple-touch-icon" sizes="76x76" href="icons/apple-touch-icon-76x76.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32x32.png">
+  <link rel="manifest" href="manifest.json">
+
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="app-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <span class="brand-icon" aria-hidden="true">&#9749;</span>
+        <div class="brand-text">
+          <h1>My Coffee</h1>
+          <p class="brand-sub">Calculadora, Timers &amp; Diário de Preparo</p>
+        </div>
+      </div>
+    </div>
+    <nav class="tab-nav" aria-label="Navegação principal">
+      <div class="container tab-nav-inner">
+        <button type="button" class="tab-btn is-active" data-tab="calc">Calculadora</button>
+        <button type="button" class="tab-btn" data-tab="timers">Timers</button>
+        <button type="button" class="tab-btn" data-tab="guide">Guia</button>
+        <button type="button" class="tab-btn" data-tab="notes">Anotações</button>
+      </div>
+    </nav>
+  </header>
+
+  <main class="container main-content">
+    <!-- ==================== ABA 1: CALCULADORA (FRANSKENSTEIN) ==================== -->
+    <section id="tab-calc" class="tab-panel is-active">
+      <div class="card">
+        <div class="card-header">
+          <h2>Escala Café × Água</h2>
+          <span class="badge">Base: Franskenstein</span>
+        </div>
+        <p class="helper-text">
+          Preencha <strong>apenas dois campos</strong> para calcular o terceiro automaticamente.
+        </p>
+
+        <div class="quick-ratios">
+          <span class="quick-label">Atalhos de proporção:</span>
+          <button type="button" class="chip-btn" data-ratio="10">1:10</button>
+          <button type="button" class="chip-btn" data-ratio="12">1:12</button>
+          <button type="button" class="chip-btn" data-ratio="15">1:15</button>
+          <button type="button" class="chip-btn" data-ratio="16">1:16</button>
+        </div>
+
+        <div class="calc-grid">
+          <div class="field-group">
+            <label for="calc-formula">Proporção (1:x)</label>
+            <input type="number" id="calc-formula" inputmode="decimal" step="any" min="0" placeholder="Ex: 15">
+          </div>
+          <div class="field-group">
+            <label for="calc-water">Água (ml)</label>
+            <input type="number" id="calc-water" inputmode="decimal" step="any" min="0" placeholder="Ex: 300">
+          </div>
+          <div class="field-group">
+            <label for="calc-coffee">Café (g)</label>
+            <input type="number" id="calc-coffee" inputmode="decimal" step="any" min="0" placeholder="Ex: 20">
+          </div>
+        </div>
+
+        <div id="calc-result-box" class="result-box">
+          <p id="calc-result-text">Informe ao menos dois campos para calcular a proporção.</p>
+          <div id="calc-extras" class="calc-extras is-hidden">
+            <span class="extra-pill" id="calc-bloom-info">Bloom (2x–3x): —</span>
+            <span class="extra-pill" id="calc-cups-info">Rendimento: —</span>
+          </div>
+        </div>
+
+        <div class="actions-row">
+          <button type="button" id="calc-reset-btn" class="btn btn-secondary">Resetar</button>
+          <button type="button" id="calc-to-note-btn" class="btn btn-primary is-hidden">Usar na anotação</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== ABA 2: TIMERS ==================== -->
+    <section id="tab-timers" class="tab-panel">
+      <div class="subtab-bar">
+        <button type="button" class="subtab-btn is-active" data-subtab="kasuya">Tetsu Kasuya 4:6</button>
+        <button type="button" class="subtab-btn" data-subtab="free">Cronômetro Livre</button>
+      </div>
+
+      <!-- SUBABA A: TETSU KASUYA 4:6 -->
+      <div id="subtab-kasuya" class="subtab-panel is-active">
+        <div class="card">
+          <div class="card-header">
+            <h2>Timer Guiado — Tetsu Kasuya (4:6)</h2>
+            <span class="badge">Proporção 1:15</span>
+          </div>
+          <p class="helper-text">
+            Os primeiros <strong>40% da água</strong> definem acidez/doçura; os outros <strong>60%</strong> definem o corpo/intensidade. Use <strong>moagem grossa</strong> e despejos a cada <strong>45s</strong>.
+          </p>
+
+          <div class="kasuya-config">
+            <div class="field-group">
+              <label for="kasuya-coffee">Café (g)</label>
+              <input type="number" id="kasuya-coffee" inputmode="numeric" min="5" max="100" value="20">
+            </div>
+            <div class="field-group">
+              <label for="kasuya-flavor">Perfil (40% iniciais)</label>
+              <select id="kasuya-flavor">
+                <option value="balanced">Equilibrado (50% / 50%)</option>
+                <option value="sweet">Mais Doce (menor → maior)</option>
+                <option value="bright">Mais Ácido (maior → menor)</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label for="kasuya-strength">Intensidade (60% finais)</label>
+              <select id="kasuya-strength">
+                <option value="light">Mais Leve (2 despejos)</option>
+                <option value="medium" selected>Padrão (3 despejos)</option>
+                <option value="strong">Mais Forte (4 despejos)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="kasuya-display">
+            <div class="timer-clock-row">
+              <div class="clock-block">
+                <span class="clock-label">Tempo Total</span>
+                <span id="kasuya-total-time" class="clock-value">00:00</span>
+              </div>
+              <div class="clock-block">
+                <span class="clock-label">Próximo Passo</span>
+                <span id="kasuya-next-countdown" class="clock-value clock-accent">00:45</span>
+              </div>
+            </div>
+
+            <div class="progress-track">
+              <div id="kasuya-progress-bar" class="progress-fill" style="width: 0%;"></div>
+            </div>
+
+            <div id="kasuya-current-step" class="current-step-box">
+              Pronto para iniciar: <strong>20g</strong> de café → <strong>300 ml</strong> de água.
+            </div>
+          </div>
+
+          <div class="actions-row">
+            <button type="button" id="kasuya-start-btn" class="btn btn-primary">Iniciar</button>
+            <button type="button" id="kasuya-pause-btn" class="btn btn-secondary" disabled>Pausar</button>
+            <button type="button" id="kasuya-reset-btn" class="btn btn-secondary">Zerar</button>
+          </div>
+
+          <div class="steps-list-wrap">
+            <h3>Roteiro de Despejos</h3>
+            <ul id="kasuya-steps-list" class="steps-list"></ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- SUBABA B: CRONÔMETRO LIVRE -->
+      <div id="subtab-free" class="subtab-panel">
+        <div class="card">
+          <div class="card-header">
+            <h2>Cronômetro Livre de Bancada</h2>
+          </div>
+          <div class="free-clock-wrap">
+            <div id="free-clock-display" class="free-clock-value">00:00</div>
+            <p id="free-bloom-display" class="free-bloom-info">Bloom marcado: —</p>
+          </div>
+          <div class="actions-row">
+            <button type="button" id="free-start-btn" class="btn btn-primary">Iniciar</button>
+            <button type="button" id="free-bloom-btn" class="btn btn-accent" disabled>Marcar Bloom</button>
+            <button type="button" id="free-reset-btn" class="btn btn-secondary">Zerar</button>
+          </div>
+          <div class="actions-row">
+            <button type="button" id="free-to-note-btn" class="btn btn-secondary">Enviar tempos para Anotações</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== ABA 3: GUIA RÁPIDO ==================== -->
+    <section id="tab-guide" class="tab-panel">
+      <div class="card">
+        <h2>Temperatura da Água por Torra</h2>
+        <div class="guide-cards">
+          <div class="guide-box roast-light">
+            <h3>Torra Clara</h3>
+            <p class="temp-tag">93°C – 96°C</p>
+            <p>Grão mais denso e menos solúvel. Água bem quente ajuda a extrair doçura e acidez complexa.</p>
+          </div>
+          <div class="guide-box roast-medium">
+            <h3>Torra Média</h3>
+            <p class="temp-tag">90°C – 93°C</p>
+            <p>Equilíbrio entre acidez, doçura e corpo. Excelente ponto de partida para a maioria dos coados.</p>
+          </div>
+          <div class="guide-box roast-dark">
+            <h3>Torra Escura</h3>
+            <p class="temp-tag">85°C – 89°C</p>
+            <p>Grão mais poroso e de extração rápida. Água mais fria evita amargor excessivo e sabor de queimado.</p>
+          </div>
+        </div>
+        <div class="tip-banner">
+          <strong>Sem termômetro?</strong> Após ferver (100°C), desligue o fogo e aguarde: <strong>30–45s</strong> (~94°C) · <strong>1 min</strong> (~90°C) · <strong>2 min</strong> (~86°C).
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>O que fazer com Grãos Claros vs. Escuros</h2>
+        <div class="two-col">
+          <div class="col-box">
+            <h3>Grãos Claros (Acidez &amp; Notas Florais/Frutadas)</h3>
+            <ul class="clean-list">
+              <li><strong>Temperatura:</strong> 93°C – 96°C.</li>
+              <li><strong>Moagem:</strong> ligeiramente mais fina para facilitar a extração.</li>
+              <li><strong>Proporção:</strong> um pouco mais longa (<code>1:15</code> a <code>1:17</code>).</li>
+              <li><strong>Pré-infusão (Bloom):</strong> 30s a 45s com 2x–3x o peso do café em água.</li>
+              <li><strong>Agitação:</strong> despejos constantes ou leve agitação para evitar subextração.</li>
+            </ul>
+          </div>
+          <div class="col-box">
+            <h3>Grãos Escuros (Chocolate, Caramelo &amp; Corpo)</h3>
+            <ul class="clean-list">
+              <li><strong>Temperatura:</strong> 85°C – 89°C.</li>
+              <li><strong>Moagem:</strong> mais grossa para não amargar.</li>
+              <li><strong>Proporção:</strong> mais concentrada (<code>1:10</code> a <code>1:14</code>).</li>
+              <li><strong>Tempo de contato:</strong> mais curto; evite mexer demais a cama de café.</li>
+              <li><strong>Dica:</strong> se ficar adstringente/seco, baixe a temperatura ou engrosse a moagem.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Moagem por Método &amp; Água</h2>
+        <div class="table-wrap">
+          <table class="guide-table">
+            <thead>
+              <tr>
+                <th>Método</th>
+                <th>Moagem</th>
+                <th>Proporção Sugerida</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Espresso</td>
+                <td>Muito fina (sal refinado / farinha)</td>
+                <td>1:2 a 1:2.5</td>
+              </tr>
+              <tr>
+                <td>Cafeteira Italiana (Moka)</td>
+                <td>Fina / Média-fina</td>
+                <td>1:7 a 1:10</td>
+              </tr>
+              <tr>
+                <td>AeroPress</td>
+                <td>Fina a Média</td>
+                <td>1:12 a 1:15</td>
+              </tr>
+              <tr>
+                <td>Coado (V60 / Melitta)</td>
+                <td>Média (areia)</td>
+                <td>1:14 a 1:16</td>
+              </tr>
+              <tr>
+                <td>Tetsu Kasuya 4:6 (V60)</td>
+                <td>Grossa</td>
+                <td>1:15</td>
+              </tr>
+              <tr>
+                <td>Prensa Francesa</td>
+                <td>Grossa (sal grosso)</td>
+                <td>1:12 a 1:15</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="tip-banner">
+          <strong>Sobre a Água:</strong> O café é ~98% água. Use sempre água filtrada ou mineral leve (evite água da torneira com cloro ou excesso de sais minerais).
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Ajuste Rápido pelo Sabor</h2>
+        <div class="two-col">
+          <div class="col-box">
+            <h3>Azedo, ralo ou salgado (Subextraído)</h3>
+            <ul class="clean-list">
+              <li>Afine a moagem.</li>
+              <li>Aumente a temperatura da água.</li>
+              <li>Aumente o tempo de contato / despeje mais devagar.</li>
+            </ul>
+          </div>
+          <div class="col-box">
+            <h3>Amargo, seco ou adstringente (Superextraído)</h3>
+            <ul class="clean-list">
+              <li>Engrosse a moagem.</li>
+              <li>Baixe a temperatura da água.</li>
+              <li>Reduza o tempo total ou use menos agitação.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== ABA 4: ANOTAÇÕES ==================== -->
+    <section id="tab-notes" class="tab-panel">
+      <div class="card">
+        <div class="card-header">
+          <h2 id="note-form-title">Nova Anotação de Café</h2>
+        </div>
+        <form id="note-form">
+          <input type="hidden" id="note-id">
+
+          <div class="form-row">
+            <div class="field-group">
+              <label for="note-bean">Grão / Torrefação *</label>
+              <input type="text" id="note-bean" required placeholder="Ex: Catuaí Vermelho — Torrefação X">
+            </div>
+            <div class="field-group">
+              <label for="note-roast">Torra</label>
+              <select id="note-roast">
+                <option value="Clara">Clara</option>
+                <option value="Média" selected>Média</option>
+                <option value="Escura">Escura</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label for="note-roast-date">Data da Torra</label>
+              <input type="date" id="note-roast-date">
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="field-group">
+              <label for="note-method">Método</label>
+              <select id="note-method">
+                <option value="V60">V60</option>
+                <option value="Melitta">Melitta</option>
+                <option value="Tetsu Kasuya 4:6">Tetsu Kasuya 4:6</option>
+                <option value="Prensa Francesa">Prensa Francesa</option>
+                <option value="AeroPress">AeroPress</option>
+                <option value="Moka">Moka</option>
+                <option value="Espresso">Espresso</option>
+                <option value="Outro">Outro</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label for="note-grinder">Moedor / Cliques</label>
+              <input type="text" id="note-grinder" placeholder="Ex: Timemore C2 - 18 cliques">
+            </div>
+            <div class="field-group">
+              <label for="note-temp">Temperatura (°C)</label>
+              <input type="number" id="note-temp" inputmode="numeric" placeholder="Ex: 92">
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="field-group">
+              <label for="note-coffee">Café (g)</label>
+              <input type="number" id="note-coffee" inputmode="decimal" step="any" placeholder="Ex: 20">
+            </div>
+            <div class="field-group">
+              <label for="note-water">Água (ml)</label>
+              <input type="number" id="note-water" inputmode="decimal" step="any" placeholder="Ex: 300">
+            </div>
+            <div class="field-group">
+              <label for="note-ratio">Proporção (1:x)</label>
+              <input type="text" id="note-ratio" placeholder="Ex: 1:15">
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="field-group">
+              <label for="note-bloom">Tempo de Bloom</label>
+              <input type="text" id="note-bloom" placeholder="Ex: 0:40">
+            </div>
+            <div class="field-group">
+              <label for="note-total-time">Tempo Total</label>
+              <input type="text" id="note-total-time" placeholder="Ex: 2:50">
+            </div>
+            <div class="field-group">
+              <label for="note-rating">Avaliação (1 a 5)</label>
+              <select id="note-rating">
+                <option value="5">5 — Excelente</option>
+                <option value="4" selected>4 — Muito bom</option>
+                <option value="3">3 — Bom</option>
+                <option value="2">2 — Precisa ajustar</option>
+                <option value="1">1 — Ruim</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="sensory-section">
+            <span class="sensory-title">Perfil Sensorial Rápido</span>
+            <div class="form-row">
+              <div class="field-group">
+                <label for="note-acidity">Acidez</label>
+                <select id="note-acidity">
+                  <option value="Baixa">Baixa</option>
+                  <option value="Equilibrada" selected>Equilibrada</option>
+                  <option value="Alta">Alta</option>
+                </select>
+              </div>
+              <div class="field-group">
+                <label for="note-sweetness">Doçura</label>
+                <select id="note-sweetness">
+                  <option value="Baixa">Baixa</option>
+                  <option value="Média" selected>Média</option>
+                  <option value="Alta">Alta</option>
+                </select>
+              </div>
+              <div class="field-group">
+                <label for="note-body">Corpo</label>
+                <select id="note-body">
+                  <option value="Leve">Leve</option>
+                  <option value="Médio" selected>Médio</option>
+                  <option value="Encorpado">Encorpado</option>
+                </select>
+              </div>
+              <div class="field-group">
+                <label for="note-bitterness">Amargor</label>
+                <select id="note-bitterness">
+                  <option value="Baixo" selected>Baixo</option>
+                  <option value="Médio">Médio</option>
+                  <option value="Alto">Alto</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label for="note-comments">Notas de Sabor &amp; Observações</label>
+            <textarea id="note-comments" rows="3" placeholder="Ex: Doce com finalização de chocolate, próxima vez tentar 93°C..."></textarea>
+          </div>
+
+          <div class="actions-row">
+            <button type="submit" class="btn btn-primary" id="note-save-btn">Salvar Anotação</button>
+            <button type="button" class="btn btn-secondary is-hidden" id="note-cancel-btn">Cancelar Edição</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h2>Histórico de Preparos</h2>
+          <div class="backup-actions">
+            <button type="button" id="export-notes-btn" class="btn btn-small btn-secondary">Exportar JSON</button>
+            <label class="btn btn-small btn-secondary file-label">
+              Importar JSON
+              <input type="file" id="import-notes-input" accept=".json,application/json" class="is-hidden">
+            </label>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <input type="text" id="notes-search" placeholder="Filtrar por grão, método ou observação...">
+        </div>
+
+        <div id="notes-list" class="notes-list"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <div class="container">
+      <p>My Coffee · Dados salvos localmente no dispositivo</p>
+    </div>
+  </footer>
+
+  <script src="js/calculator.js"></script>
+  <script src="js/timers.js"></script>
+  <script src="js/notes.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
