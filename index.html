@@ -6,8 +6,8 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="My Coffee">
-  <meta name="theme-color" content="#3B2314">
-  <title>My Coffee — Calculadora, Timers, Guia &amp; Anotações</title>
+  <meta name="theme-color" content="#1F140E">
+  <title>My Coffee — Receitas, Calculadora, Timers &amp; Diário</title>
 
   <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
   <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png">
@@ -22,16 +22,18 @@
   <header class="app-header">
     <div class="container header-inner">
       <div class="brand">
-        <span class="brand-icon" aria-hidden="true">&#9749;</span>
+        <span class="brand-badge" aria-hidden="true">&#9749;</span>
         <div class="brand-text">
+          <span class="brand-eyebrow">BARISTA DE BANCADA</span>
           <h1>My Coffee</h1>
-          <p class="brand-sub">Calculadora, Timers &amp; Diário de Preparo</p>
+          <p class="brand-sub">Receitas Gaggia, Calculadora, Timers &amp; Diário</p>
         </div>
       </div>
     </div>
     <nav class="tab-nav" aria-label="Navegação principal">
       <div class="container tab-nav-inner">
         <button type="button" class="tab-btn is-active" data-tab="calc">Calculadora</button>
+        <button type="button" class="tab-btn" data-tab="recipes">Receitas</button>
         <button type="button" class="tab-btn" data-tab="timers">Timers</button>
         <button type="button" class="tab-btn" data-tab="guide">Guia</button>
         <button type="button" class="tab-btn" data-tab="notes">Anotações</button>
@@ -40,19 +42,19 @@
   </header>
 
   <main class="container main-content">
-    <!-- ==================== ABA 1: CALCULADORA (FRANSKENSTEIN) ==================== -->
+    <!-- ==================== ABA 1: CALCULADORA ==================== -->
     <section id="tab-calc" class="tab-panel is-active">
-      <div class="card">
+      <div class="card card-featured">
         <div class="card-header">
-          <h2>Escala Café × Água</h2>
-          <span class="badge">Base: Franskenstein</span>
+          <span class="section-kicker">PROPORÇÃO DE EXTRAÇÃO</span>
+          <h2>Escala Café &times; Água</h2>
         </div>
         <p class="helper-text">
           Preencha <strong>apenas dois campos</strong> para calcular o terceiro automaticamente.
         </p>
 
         <div class="quick-ratios">
-          <span class="quick-label">Atalhos de proporção:</span>
+          <span class="quick-label">Atalhos rápidos:</span>
           <button type="button" class="chip-btn" data-ratio="10">1:10</button>
           <button type="button" class="chip-btn" data-ratio="12">1:12</button>
           <button type="button" class="chip-btn" data-ratio="15">1:15</button>
@@ -76,10 +78,6 @@
 
         <div id="calc-result-box" class="result-box">
           <p id="calc-result-text">Informe ao menos dois campos para calcular a proporção.</p>
-          <div id="calc-extras" class="calc-extras is-hidden">
-            <span class="extra-pill" id="calc-bloom-info">Bloom (2x–3x): —</span>
-            <span class="extra-pill" id="calc-cups-info">Rendimento: —</span>
-          </div>
         </div>
 
         <div class="actions-row">
@@ -89,7 +87,162 @@
       </div>
     </section>
 
-    <!-- ==================== ABA 2: TIMERS ==================== -->
+    <!-- ==================== ABA 2: RECEITAS (GAGGIA ESPRESSO) ==================== -->
+    <section id="tab-recipes" class="tab-panel">
+      <div class="card card-espresso-banner">
+        <span class="section-kicker kicker-light">CARTA DE CAFETERIA · GAGGIA</span>
+        <h2>Receitas de Espresso</h2>
+        <p class="banner-text">
+          Base sugerida na Gaggia: <strong>18g de café</strong> para <strong>36g de espresso</strong> em <strong>25–30s</strong> (ou <em>ristretto</em> de 22–28g para bebidas mais curtas). Sempre faça um flush rápido antes de encaixar o porta-filtro e purgue o bico de vapor antes e depois de vaporizar.
+        </p>
+        <div class="filter-bar">
+          <button type="button" class="filter-btn is-active" data-recipe-filter="all">Todas (7)</button>
+          <button type="button" class="filter-btn" data-recipe-filter="hot">Quentes (3)</button>
+          <button type="button" class="filter-btn" data-recipe-filter="cold">Geladas (4)</button>
+        </div>
+      </div>
+
+      <div id="recipes-grid" class="recipes-grid">
+        <!-- PICCOLO -->
+        <article class="recipe-card" data-category="hot">
+          <div class="recipe-card-top">
+            <span class="recipe-tag tag-hot">Quente</span>
+            <span class="recipe-cup">Copo 90–100 ml</span>
+          </div>
+          <h3>Piccolo</h3>
+          <p class="recipe-desc">Intenso e aveludado — destaca o sabor do café com um toque doce de leite.</p>
+          <div class="recipe-specs">
+            <span class="spec-pill">1 Ristretto (20–25 ml)</span>
+            <span class="spec-pill">60–70 ml leite</span>
+          </div>
+          <ol class="recipe-steps">
+            <li>Extraia um <strong>ristretto</strong> na Gaggia (18g de pó &rarr; 22–25g na xícara, ~25s) direto no copo pré-aquecido.</li>
+            <li>Vaporize leite gelado até <strong>60°C</strong> criando uma microespuma fina e brilhante (~0,5 cm).</li>
+            <li>Bata levemente a pitcher na bancada, gire para homogeneizar e despeje sobre o ristretto.</li>
+          </ol>
+        </article>
+
+        <!-- FLAT WHITE -->
+        <article class="recipe-card" data-category="hot">
+          <div class="recipe-card-top">
+            <span class="recipe-tag tag-hot">Quente</span>
+            <span class="recipe-cup">Xícara 150–180 ml</span>
+          </div>
+          <h3>Flat White</h3>
+          <p class="recipe-desc">Equilíbrio australiano: espresso duplo marcante com leite super sedoso e pouca espuma.</p>
+          <div class="recipe-specs">
+            <span class="spec-pill">Espresso duplo (36–40 ml)</span>
+            <span class="spec-pill">110–130 ml leite</span>
+          </div>
+          <ol class="recipe-steps">
+            <li>Extraia um <strong>espresso duplo</strong> (18g &rarr; 36–40g em 27–30s) na xícara aquecida.</li>
+            <li>Vaporize o leite com pouca entrada de ar (apenas 2–3 segundos iniciais) e faça o redemoinho até <strong>60–65°C</strong>.</li>
+            <li>Despeje o leite formando uma camada bem fina de microespuma (<em>microfoam</em> ~0,5 cm), mantendo a bebida cremosa do início ao fim.</li>
+          </ol>
+        </article>
+
+        <!-- CAPPUCCINO -->
+        <article class="recipe-card" data-category="hot">
+          <div class="recipe-card-top">
+            <span class="recipe-tag tag-hot">Quente</span>
+            <span class="recipe-cup">Xícara 180 ml</span>
+          </div>
+          <h3>Cappuccino</h3>
+          <p class="recipe-desc">Clássico italiano com corpo cremoso e camada generosa de espuma doce e aveludada.</p>
+          <div class="recipe-specs">
+            <span class="spec-pill">Espresso (30–36 ml)</span>
+            <span class="spec-pill">120–140 ml leite + espuma</span>
+          </div>
+          <ol class="recipe-steps">
+            <li>Extraia 1 dose de <strong>espresso</strong> (30–36 ml) na xícara de cappuccino pré-aquecida.</li>
+            <li>Vaporize o leite deixando entrar mais ar nos primeiros 4–5 segundos para ganhar volume, depois integre no redemoinho até <strong>60–65°C</strong>.</li>
+            <li>Despeje integrando a crema do café com o leite e finalize com cerca de <strong>1,5 cm de espuma</strong> cremosa.</li>
+          </ol>
+        </article>
+
+        <!-- ESPRESSO TÔNICA -->
+        <article class="recipe-card" data-category="cold">
+          <div class="recipe-card-top">
+            <span class="recipe-tag tag-cold">Gelada</span>
+            <span class="recipe-cup">Copo alto 250–300 ml</span>
+          </div>
+          <h3>Espresso Tônica</h3>
+          <p class="recipe-desc">Refrescante, cítrico e efervescente — ideal para grãos de torra clara ou média.</p>
+          <div class="recipe-specs">
+            <span class="spec-pill">1 Espresso (36 ml)</span>
+            <span class="spec-pill">120–150 ml tônica</span>
+            <span class="spec-pill">Muito gelo</span>
+          </div>
+          <ol class="recipe-steps">
+            <li>Encha o copo alto com bastante <strong>gelo</strong> (ajuda a evitar excesso de espuma ao despejar o café).</li>
+            <li>Adicione <strong>120–150 ml de água tônica</strong> bem gelada e, se quiser, uma rodela ou casca de limão siciliano/laranja.</li>
+            <li>Extraia o espresso na Gaggia em um copinho à parte e despeje <strong>bem devagar sobre as pedras de gelo</strong> para manter as camadas e o gás.</li>
+          </ol>
+        </article>
+
+        <!-- ESPRESSO COM LARANJA -->
+        <article class="recipe-card" data-category="cold">
+          <div class="recipe-card-top">
+            <span class="recipe-tag tag-cold">Gelada</span>
+            <span class="recipe-cup">Copo 250 ml</span>
+          </div>
+          <h3>Espresso com Laranja</h3>
+          <p class="recipe-desc">Doçura natural e acidez vibrante — combina muito bem com cafés frutados ou achocolatados.</p>
+          <div class="recipe-specs">
+            <span class="spec-pill">1 Espresso (36 ml)</span>
+            <span class="spec-pill">120–150 ml suco natural</span>
+            <span class="spec-pill">Gelo</span>
+          </div>
+          <ol class="recipe-steps">
+            <li>Use <strong>suco de laranja fresco</strong>, bem gelado e coado (laranja-pera ou bahia mais doce).</li>
+            <li>Encha o copo com gelo e adicione <strong>120–150 ml de suco</strong>.</li>
+            <li>Extraia o espresso na Gaggia e despeje lentamente por cima de uma pedra de gelo para criar o efeito bicolor. Misture na hora de beber.</li>
+          </ol>
+        </article>
+
+        <!-- ESPRESSO COM CALDO DE CANA -->
+        <article class="recipe-card" data-category="cold">
+          <div class="recipe-card-top">
+            <span class="recipe-tag tag-cold">Gelada</span>
+            <span class="recipe-cup">Copo 250 ml</span>
+          </div>
+          <h3>Espresso com Caldo de Cana</h3>
+          <p class="recipe-desc">Receita brasileira super equilibrada: a doçura vegetal da garapa suaviza o espresso.</p>
+          <div class="recipe-specs">
+            <span class="spec-pill">1 Espresso (36 ml)</span>
+            <span class="spec-pill">120–150 ml caldo de cana</span>
+            <span class="spec-pill">Gelo + limão (opc.)</span>
+          </div>
+          <ol class="recipe-steps">
+            <li>Coloque bastante <strong>gelo</strong> no copo e sirva <strong>120–150 ml de caldo de cana</strong> bem gelado.</li>
+            <li>Opcional: esprema algumas gotinhas de <strong>limão tahiti</strong> para dar frescor e equilibrar o dulçor.</li>
+            <li>Extraia um espresso encorpado na Gaggia (torra média funciona muito bem) e despeje devagar por cima do gelo.</li>
+          </ol>
+        </article>
+
+        <!-- FREDDO -->
+        <article class="recipe-card" data-category="cold">
+          <div class="recipe-card-top">
+            <span class="recipe-tag tag-cold">Gelada</span>
+            <span class="recipe-cup">Copo 200–250 ml</span>
+          </div>
+          <h3>Freddo (Espresso / Cappuccino)</h3>
+          <p class="recipe-desc">Clássico grego: espresso duplo batido com gelo até ficar super gelado, leve e com crema aerada.</p>
+          <div class="recipe-specs">
+            <span class="spec-pill">Espresso duplo (40–50 ml)</span>
+            <span class="spec-pill">2–3 cubos p/ bater</span>
+            <span class="spec-pill">Gelo no copo</span>
+          </div>
+          <ol class="recipe-steps">
+            <li>Extraia um <strong>espresso duplo</strong> na Gaggia (adoce ainda quente se desejar, pois dissolve melhor).</li>
+            <li>Transfira para uma coqueteleira ou jarra com <strong>2–3 cubos de gelo</strong> e bata com mixer/frappeira (ou agite forte) por 10–15s até gelar e formar espuma densa.</li>
+            <li>Coe/despeje sobre um copo cheio de gelo novo. <em>Para Freddo Cappuccino:</em> finalize no topo com espuma fria de leite gelado batido no mixer.</li>
+          </ol>
+        </article>
+      </div>
+    </section>
+
+    <!-- ==================== ABA 3: TIMERS ==================== -->
     <section id="tab-timers" class="tab-panel">
       <div class="subtab-bar">
         <button type="button" class="subtab-btn is-active" data-subtab="kasuya">Tetsu Kasuya 4:6</button>
@@ -100,8 +253,8 @@
       <div id="subtab-kasuya" class="subtab-panel is-active">
         <div class="card">
           <div class="card-header">
+            <span class="section-kicker">MÉTODO COADO · PROPORÇÃO 1:15</span>
             <h2>Timer Guiado — Tetsu Kasuya (4:6)</h2>
-            <span class="badge">Proporção 1:15</span>
           </div>
           <p class="helper-text">
             Os primeiros <strong>40% da água</strong> definem acidez/doçura; os outros <strong>60%</strong> definem o corpo/intensidade. Use <strong>moagem grossa</strong> e despejos a cada <strong>45s</strong>.
@@ -116,8 +269,8 @@
               <label for="kasuya-flavor">Perfil (40% iniciais)</label>
               <select id="kasuya-flavor">
                 <option value="balanced">Equilibrado (50% / 50%)</option>
-                <option value="sweet">Mais Doce (menor → maior)</option>
-                <option value="bright">Mais Ácido (maior → menor)</option>
+                <option value="sweet">Mais Doce (menor &rarr; maior)</option>
+                <option value="bright">Mais Ácido (maior &rarr; menor)</option>
               </select>
             </div>
             <div class="field-group">
@@ -147,7 +300,7 @@
             </div>
 
             <div id="kasuya-current-step" class="current-step-box">
-              Pronto para iniciar: <strong>20g</strong> de café → <strong>300 ml</strong> de água.
+              Pronto para iniciar: <strong>20g</strong> de café &rarr; <strong>300 ml</strong> de água.
             </div>
           </div>
 
@@ -168,6 +321,7 @@
       <div id="subtab-free" class="subtab-panel">
         <div class="card">
           <div class="card-header">
+            <span class="section-kicker">CRONOMETRAGEM</span>
             <h2>Cronômetro Livre de Bancada</h2>
           </div>
           <div class="free-clock-wrap">
@@ -186,9 +340,10 @@
       </div>
     </section>
 
-    <!-- ==================== ABA 3: GUIA RÁPIDO ==================== -->
+    <!-- ==================== ABA 4: GUIA RÁPIDO ==================== -->
     <section id="tab-guide" class="tab-panel">
       <div class="card">
+        <span class="section-kicker">PARÂMETROS DE EXTRAÇÃO</span>
         <h2>Temperatura da Água por Torra</h2>
         <div class="guide-cards">
           <div class="guide-box roast-light">
@@ -207,12 +362,10 @@
             <p>Grão mais poroso e de extração rápida. Água mais fria evita amargor excessivo e sabor de queimado.</p>
           </div>
         </div>
-        <div class="tip-banner">
-          <strong>Sem termômetro?</strong> Após ferver (100°C), desligue o fogo e aguarde: <strong>30–45s</strong> (~94°C) · <strong>1 min</strong> (~90°C) · <strong>2 min</strong> (~86°C).
-        </div>
       </div>
 
       <div class="card">
+        <span class="section-kicker">PERFIL DE TORRA</span>
         <h2>O que fazer com Grãos Claros vs. Escuros</h2>
         <div class="two-col">
           <div class="col-box">
@@ -239,7 +392,8 @@
       </div>
 
       <div class="card">
-        <h2>Moagem por Método &amp; Água</h2>
+        <span class="section-kicker">REFERÊNCIA DE MOAGEM</span>
+        <h2>Moagem por Método</h2>
         <div class="table-wrap">
           <table class="guide-table">
             <thead>
@@ -283,12 +437,10 @@
             </tbody>
           </table>
         </div>
-        <div class="tip-banner">
-          <strong>Sobre a Água:</strong> O café é ~98% água. Use sempre água filtrada ou mineral leve (evite água da torneira com cloro ou excesso de sais minerais).
-        </div>
       </div>
 
       <div class="card">
+        <span class="section-kicker">DIAGNÓSTICO SENSORIAL</span>
         <h2>Ajuste Rápido pelo Sabor</h2>
         <div class="two-col">
           <div class="col-box">
@@ -311,10 +463,11 @@
       </div>
     </section>
 
-    <!-- ==================== ABA 4: ANOTAÇÕES ==================== -->
+    <!-- ==================== ABA 5: ANOTAÇÕES ==================== -->
     <section id="tab-notes" class="tab-panel">
       <div class="card">
         <div class="card-header">
+          <span class="section-kicker">DIÁRIO DE EXTRAÇÃO</span>
           <h2 id="note-form-title">Nova Anotação de Café</h2>
         </div>
         <form id="note-form">
@@ -343,13 +496,13 @@
             <div class="field-group">
               <label for="note-method">Método</label>
               <select id="note-method">
+                <option value="Espresso (Gaggia)">Espresso (Gaggia)</option>
                 <option value="V60">V60</option>
                 <option value="Melitta">Melitta</option>
                 <option value="Tetsu Kasuya 4:6">Tetsu Kasuya 4:6</option>
                 <option value="Prensa Francesa">Prensa Francesa</option>
                 <option value="AeroPress">AeroPress</option>
                 <option value="Moka">Moka</option>
-                <option value="Espresso">Espresso</option>
                 <option value="Outro">Outro</option>
               </select>
             </div>
@@ -451,7 +604,10 @@
 
       <div class="card">
         <div class="card-header">
-          <h2>Histórico de Preparos</h2>
+          <div class="header-left">
+            <span class="section-kicker">REGISTROS SALVOS</span>
+            <h2>Histórico de Preparos</h2>
+          </div>
           <div class="backup-actions">
             <button type="button" id="export-notes-btn" class="btn btn-small btn-secondary">Exportar JSON</button>
             <label class="btn btn-small btn-secondary file-label">
@@ -472,7 +628,7 @@
 
   <footer class="app-footer">
     <div class="container">
-      <p>My Coffee · Dados salvos localmente no dispositivo</p>
+      <p>My Coffee &middot; Feito para bancada de café</p>
     </div>
   </footer>
 

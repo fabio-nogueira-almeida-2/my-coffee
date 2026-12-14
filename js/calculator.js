@@ -1,4 +1,4 @@
-/* My Coffee — Calculadora de Proporção (Base: Franskenstein CoffeeView.swift)
+/* My Coffee — Calculadora de Proporção
  * Escrito em ES5 puro para compatibilidade total com Safari 9 (iPad Mini 1).
  */
 (function (window) {
@@ -8,9 +8,6 @@
   var waterInput = document.getElementById("calc-water");
   var coffeeInput = document.getElementById("calc-coffee");
   var resultText = document.getElementById("calc-result-text");
-  var extrasBox = document.getElementById("calc-extras");
-  var bloomInfo = document.getElementById("calc-bloom-info");
-  var cupsInfo = document.getElementById("calc-cups-info");
   var resetBtn = document.getElementById("calc-reset-btn");
   var toNoteBtn = document.getElementById("calc-to-note-btn");
 
@@ -36,20 +33,11 @@
     return input.value.replace(/^\s+|\s+$/g, "") !== "";
   }
 
-  function updateExtras(coffeeGrams, waterMl) {
-    var bloomMin = Math.round(coffeeGrams * 2);
-    var bloomMax = Math.round(coffeeGrams * 3);
-    var mugs = (waterMl / 250).toFixed(1).replace(".", ",");
-    var smallCups = Math.max(1, Math.round(waterMl / 100));
-
-    bloomInfo.innerHTML = "Bloom (2x–3x): " + bloomMin + " a " + bloomMax + " ml";
-    cupsInfo.innerHTML = "Rendimento: ~" + mugs + " caneca(s) (" + smallCups + " xíc. peq.)";
-    extrasBox.className = "calc-extras";
+  function showActionButton() {
     toNoteBtn.className = "btn btn-primary";
   }
 
-  function hideExtras() {
-    extrasBox.className = "calc-extras is-hidden";
+  function hideActionButton() {
     toNoteBtn.className = "btn btn-primary is-hidden";
     lastComputed = null;
   }
@@ -63,16 +51,15 @@
     var waterVal = parsePositiveNumber(waterInput.value);
     var coffeeVal = parsePositiveNumber(coffeeInput.value);
 
-    // Mesma regra do Franskenstein CoffeeView.swift
     if (hasFormula && hasWater && hasCoffee) {
       resultText.innerHTML = "Informe apenas dois campos para calcular a variável restante.";
-      hideExtras();
+      hideActionButton();
       return;
     }
 
     if ((hasFormula && formulaVal === null) || (hasWater && waterVal === null) || (hasCoffee && coffeeVal === null)) {
       resultText.innerHTML = "Informe apenas números maiores que zero.";
-      hideExtras();
+      hideActionButton();
       return;
     }
 
@@ -85,7 +72,7 @@
         water: Math.round(waterVal),
         coffee: Math.round(neededCoffee * 10) / 10
       };
-      updateExtras(neededCoffee, waterVal);
+      showActionButton();
       return;
     }
 
@@ -97,7 +84,7 @@
         water: Math.round(waterVal),
         coffee: Math.round(coffeeVal * 10) / 10
       };
-      updateExtras(coffeeVal, waterVal);
+      showActionButton();
       return;
     }
 
@@ -110,12 +97,12 @@
         water: Math.round(neededWater),
         coffee: Math.round(coffeeVal * 10) / 10
       };
-      updateExtras(coffeeVal, neededWater);
+      showActionButton();
       return;
     }
 
     resultText.innerHTML = "Informe ao menos dois campos para calcular a proporção.";
-    hideExtras();
+    hideActionButton();
   }
 
   function resetCalculator() {

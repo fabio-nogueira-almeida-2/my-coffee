@@ -1,4 +1,4 @@
-/* My Coffee — Stylesheet
+/* My Coffee — Modern Specialty Café Theme
  * Compatível com Safari 9 (iPad Mini 1 / iOS 9.3.5) e navegadores móveis modernos.
  * Sem CSS Grid, sem CSS variables, sem gap em flexbox.
  */
@@ -13,16 +13,16 @@ html, body {
   padding: 0;
   font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Helvetica, Arial, sans-serif;
   font-size: 16px;
-  line-height: 1.5;
-  color: #2C1A0E;
-  background-color: #FBF8F3;
+  line-height: 1.55;
+  color: #2A1B12;
+  background-color: #F5EFE6;
   -webkit-text-size-adjust: 100%;
   -webkit-tap-highlight-color: transparent;
 }
 
 .container {
   width: 100%;
-  max-width: 920px;
+  max-width: 960px;
   margin-left: auto;
   margin-right: auto;
   padding-left: 16px;
@@ -35,22 +35,32 @@ html, body {
 
 /* ==================== HEADER & NAV ==================== */
 .app-header {
-  background-color: #3B2314;
-  color: #FBF8F3;
-  border-bottom: 3px solid #D4A373;
+  background-color: #1F140E;
+  background-image: -webkit-linear-gradient(top, #1A100B 0%, #2F1D13 100%);
+  background-image: linear-gradient(to bottom, #1A100B 0%, #2F1D13 100%);
+  color: #FAF5EE;
+  border-bottom: 1px solid #473022;
+  box-shadow: 0 4px 16px rgba(26, 16, 11, 0.22);
 }
 
 .header-inner {
-  padding-top: 16px;
-  padding-bottom: 12px;
+  padding-top: 20px;
+  padding-bottom: 16px;
 }
 
-.brand-icon {
+.brand-badge {
   display: inline-block;
   vertical-align: middle;
-  font-size: 30px;
-  line-height: 1;
-  margin-right: 10px;
+  width: 48px;
+  height: 48px;
+  line-height: 46px;
+  text-align: center;
+  font-size: 24px;
+  background-color: #3D2618;
+  border: 1px solid #6E4930;
+  border-radius: 12px;
+  margin-right: 14px;
+  color: #E8B88A;
 }
 
 .brand-text {
@@ -58,27 +68,39 @@ html, body {
   vertical-align: middle;
 }
 
+.brand-eyebrow {
+  display: block;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.6px;
+  color: #D49A6A;
+  margin-bottom: 2px;
+}
+
 .brand-text h1 {
   margin: 0;
-  font-size: 22px;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 26px;
   font-weight: 700;
   letter-spacing: 0.3px;
   color: #FFFFFF;
+  line-height: 1.15;
 }
 
 .brand-sub {
-  margin: 2px 0 0 0;
+  margin: 3px 0 0 0;
   font-size: 13px;
-  color: #E6CCB2;
+  color: #CDB8A4;
 }
 
 .tab-nav {
-  background-color: #2C1A0E;
+  background-color: rgba(18, 10, 6, 0.45);
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
 }
 
 .tab-nav-inner {
-  padding-top: 6px;
-  padding-bottom: 0;
+  padding-top: 10px;
+  padding-bottom: 10px;
   white-space: nowrap;
   overflow-x: auto;
   -webkit-overflow-scrolling: touch;
@@ -86,32 +108,34 @@ html, body {
 
 .tab-btn {
   display: inline-block;
-  background: transparent;
-  border: 0;
-  border-bottom: 3px solid transparent;
-  color: #D9C5B2;
+  background-color: transparent;
+  border: 1px solid transparent;
+  border-radius: 20px;
+  color: #D6C3B1;
   font-family: inherit;
-  font-size: 15px;
+  font-size: 14px;
   font-weight: 600;
-  padding: 10px 14px;
-  margin-right: 4px;
+  padding: 8px 16px;
+  margin-right: 6px;
   cursor: pointer;
   -webkit-appearance: none;
 }
 
 .tab-btn:hover {
   color: #FFFFFF;
+  background-color: rgba(255, 255, 255, 0.08);
 }
 
 .tab-btn.is-active {
-  color: #FFFFFF;
-  border-bottom-color: #D4A373;
+  color: #1F140E;
+  background-color: #E3B284;
+  border-color: #E3B284;
 }
 
-/* ==================== MAIN & PANELS ==================== */
+/* ==================== MAIN & CARDS ==================== */
 .main-content {
-  padding-top: 18px;
-  padding-bottom: 36px;
+  padding-top: 22px;
+  padding-bottom: 44px;
 }
 
 .tab-panel {
@@ -124,15 +148,19 @@ html, body {
 
 .card {
   background-color: #FFFFFF;
-  border: 1px solid #E8DDD0;
-  border-radius: 10px;
-  padding: 18px;
-  margin-bottom: 18px;
-  box-shadow: 0 2px 6px rgba(44, 26, 14, 0.05);
+  border: 1px solid #E6DACB;
+  border-radius: 14px;
+  padding: 22px;
+  margin-bottom: 20px;
+  box-shadow: 0 4px 14px rgba(42, 27, 18, 0.06);
+}
+
+.card-featured {
+  border-top: 4px solid #B5692D;
 }
 
 .card-header {
-  margin-bottom: 10px;
+  margin-bottom: 12px;
 }
 
 .card-header:after {
@@ -141,48 +169,208 @@ html, body {
   clear: both;
 }
 
+.header-left {
+  float: left;
+}
+
+.section-kicker {
+  display: block;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.4px;
+  color: #A85D26;
+  margin-bottom: 4px;
+}
+
+.kicker-light {
+  color: #E3B284;
+}
+
 .card h2 {
   margin: 0 0 6px 0;
-  font-size: 19px;
-  color: #3B2314;
-  display: inline-block;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 22px;
+  font-weight: 700;
+  color: #26160D;
+  line-height: 1.25;
 }
 
 .card h3 {
   margin: 0 0 8px 0;
-  font-size: 16px;
-  color: #3B2314;
-}
-
-.badge {
-  display: inline-block;
-  background-color: #F3E8DC;
-  color: #7A4B25;
-  font-size: 12px;
-  font-weight: 600;
-  padding: 4px 10px;
-  border-radius: 12px;
-  margin-left: 8px;
-  vertical-align: middle;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 18px;
+  color: #26160D;
 }
 
 .helper-text {
-  margin: 0 0 14px 0;
+  margin: 0 0 16px 0;
   font-size: 14px;
-  color: #5C4433;
+  color: #634C3B;
+}
+
+/* ==================== RECEITAS (GAGGIA) ==================== */
+.card-espresso-banner {
+  background-color: #26170F;
+  background-image: -webkit-linear-gradient(135deg, #21140D 0%, #3A2316 100%);
+  background-image: linear-gradient(135deg, #21140D 0%, #3A2316 100%);
+  border: 1px solid #4A2E1E;
+  color: #FAF5EE;
+}
+
+.card-espresso-banner h2 {
+  color: #FFFFFF;
+}
+
+.banner-text {
+  margin: 6px 0 16px 0;
+  font-size: 14px;
+  color: #DFCFC0;
+  line-height: 1.55;
+}
+
+.filter-bar {
+  margin-top: 4px;
+}
+
+.filter-btn {
+  display: inline-block;
+  min-height: 38px;
+  padding: 7px 15px;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  background-color: rgba(255, 255, 255, 0.08);
+  color: #E8D9C8;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 20px;
+  margin-right: 8px;
+  margin-bottom: 6px;
+  cursor: pointer;
+  -webkit-appearance: none;
+}
+
+.filter-btn.is-active {
+  background-color: #E3B284;
+  color: #1F140E;
+  border-color: #E3B284;
+}
+
+.recipes-grid {
+  font-size: 0;
+  margin-left: -8px;
+  margin-right: -8px;
+}
+
+.recipe-card {
+  display: inline-block;
+  vertical-align: top;
+  width: 48%;
+  margin-left: 1%;
+  margin-right: 1%;
+  margin-bottom: 18px;
+  background-color: #FFFFFF;
+  border: 1px solid #E6DACB;
+  border-radius: 14px;
+  padding: 20px;
+  font-size: 14px;
+  box-shadow: 0 4px 12px rgba(42, 27, 18, 0.05);
+}
+
+.recipe-card-top {
+  margin-bottom: 10px;
+}
+
+.recipe-card-top:after {
+  content: "";
+  display: table;
+  clear: both;
+}
+
+.recipe-tag {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  padding: 4px 10px;
+  border-radius: 12px;
+}
+
+.tag-hot {
+  background-color: #FBE9DC;
+  color: #9E4A16;
+}
+
+.tag-cold {
+  background-color: #E1F0F4;
+  color: #1F5B6B;
+}
+
+.recipe-cup {
+  float: right;
+  font-size: 12px;
+  font-weight: 600;
+  color: #7D6452;
+  padding-top: 3px;
+}
+
+.recipe-card h3 {
+  margin: 0 0 6px 0;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 20px;
+  color: #26160D;
+}
+
+.recipe-desc {
+  margin: 0 0 12px 0;
+  font-size: 13.5px;
+  color: #634C3B;
+}
+
+.recipe-specs {
+  margin-bottom: 12px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid #EFE5D8;
+}
+
+.spec-pill {
+  display: inline-block;
+  background-color: #F7EFE5;
+  color: #4A3121;
+  border: 1px solid #E6D7C5;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 3px 9px;
+  border-radius: 6px;
+  margin-right: 6px;
+  margin-bottom: 5px;
+}
+
+.recipe-steps {
+  margin: 0;
+  padding-left: 18px;
+  color: #362317;
+  font-size: 13.5px;
+}
+
+.recipe-steps li {
+  margin-bottom: 7px;
+  line-height: 1.5;
 }
 
 /* ==================== FORMS & INPUTS ==================== */
 .field-group {
-  margin-bottom: 12px;
+  margin-bottom: 14px;
 }
 
 .field-group label {
   display: block;
-  font-size: 13px;
-  font-weight: 600;
-  color: #4A3222;
-  margin-bottom: 5px;
+  font-size: 12.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: #5E4534;
+  margin-bottom: 6px;
 }
 
 .field-group input[type="text"],
@@ -191,19 +379,19 @@ html, body {
 .field-group select,
 .field-group textarea {
   width: 100%;
-  min-height: 44px;
-  padding: 9px 12px;
+  min-height: 46px;
+  padding: 10px 13px;
   font-family: inherit;
   font-size: 16px; /* Evita zoom automático no Safari iOS */
-  color: #2C1A0E;
-  background-color: #FCF9F5;
-  border: 1px solid #D8C7B4;
-  border-radius: 8px;
+  color: #2A1B12;
+  background-color: #FAF6F0;
+  border: 1px solid #D9C9B6;
+  border-radius: 10px;
   -webkit-appearance: none;
 }
 
 .field-group textarea {
-  min-height: 84px;
+  min-height: 88px;
   resize: vertical;
 }
 
@@ -211,17 +399,17 @@ html, body {
 .field-group select:focus,
 .field-group textarea:focus {
   outline: none;
-  border-color: #B86B2B;
+  border-color: #B5692D;
   background-color: #FFFFFF;
+  box-shadow: 0 0 0 3px rgba(181, 105, 45, 0.14);
 }
 
-/* Grids responsivos usando inline-block / floats sem CSS Grid */
 .calc-grid,
 .kasuya-config,
 .form-row {
-  font-size: 0; /* Remove espaço entre inline-blocks */
-  margin-left: -6px;
-  margin-right: -6px;
+  font-size: 0;
+  margin-left: -7px;
+  margin-right: -7px;
 }
 
 .calc-grid .field-group,
@@ -230,8 +418,8 @@ html, body {
   display: inline-block;
   vertical-align: top;
   width: 33.333%;
-  padding-left: 6px;
-  padding-right: 6px;
+  padding-left: 7px;
+  padding-right: 7px;
   font-size: 16px;
 }
 
@@ -241,50 +429,53 @@ html, body {
 
 /* ==================== BUTTONS & CHIPS ==================== */
 .quick-ratios {
-  margin-bottom: 14px;
+  margin-bottom: 16px;
 }
 
 .quick-label {
   display: inline-block;
   font-size: 13px;
-  color: #5C4433;
-  margin-right: 6px;
+  font-weight: 600;
+  color: #634C3B;
+  margin-right: 8px;
   margin-bottom: 6px;
 }
 
 .chip-btn {
   display: inline-block;
-  background-color: #F3E8DC;
+  background-color: #F5ECE0;
   color: #3B2314;
-  border: 1px solid #DEC9B2;
-  border-radius: 16px;
-  padding: 6px 12px;
+  border: 1px solid #DECBB5;
+  border-radius: 20px;
+  padding: 6px 14px;
   font-family: inherit;
   font-size: 13px;
-  font-weight: 600;
+  font-weight: 700;
   margin-right: 6px;
   margin-bottom: 6px;
   cursor: pointer;
   -webkit-appearance: none;
 }
 
+.chip-btn:hover,
 .chip-btn:active {
-  background-color: #D4A373;
+  background-color: #B5692D;
+  border-color: #B5692D;
   color: #FFFFFF;
 }
 
 .actions-row {
-  margin-top: 12px;
+  margin-top: 14px;
 }
 
 .btn {
   display: inline-block;
   min-height: 44px;
-  padding: 10px 18px;
+  padding: 10px 20px;
   font-family: inherit;
-  font-size: 15px;
-  font-weight: 600;
-  border-radius: 8px;
+  font-size: 14.5px;
+  font-weight: 700;
+  border-radius: 10px;
   border: 1px solid transparent;
   cursor: pointer;
   margin-right: 8px;
@@ -299,22 +490,23 @@ html, body {
 }
 
 .btn-primary {
-  background-color: #B86B2B;
+  background-color: #A85D26;
   color: #FFFFFF;
+  box-shadow: 0 2px 6px rgba(168, 93, 38, 0.25);
 }
 
 .btn-primary:hover:not(:disabled) {
-  background-color: #9E5921;
+  background-color: #8F4D1D;
 }
 
 .btn-secondary {
-  background-color: #EFE5D8;
+  background-color: #F0E6D8;
   color: #3B2314;
-  border-color: #D8C7B4;
+  border-color: #D9C9B6;
 }
 
 .btn-accent {
-  background-color: #3A6B4C;
+  background-color: #2E6446;
   color: #FFFFFF;
 }
 
@@ -325,7 +517,7 @@ html, body {
 
 .btn-small {
   min-height: 36px;
-  padding: 6px 12px;
+  padding: 6px 13px;
   font-size: 13px;
 }
 
@@ -336,53 +528,39 @@ html, body {
 
 /* ==================== CALCULATOR RESULT ==================== */
 .result-box {
-  background-color: #F7EFE5;
-  border-left: 4px solid #B86B2B;
-  border-radius: 8px;
-  padding: 14px;
+  background-color: #FBF5EC;
+  border: 1px solid #E7D5BF;
+  border-left: 5px solid #B5692D;
+  border-radius: 10px;
+  padding: 16px 18px;
   margin-top: 8px;
 }
 
 .result-box p {
   margin: 0;
-  font-size: 16px;
-  font-weight: 600;
-  color: #2C1A0E;
+  font-size: 17px;
+  font-weight: 700;
+  color: #26160D;
   white-space: pre-line;
-}
-
-.calc-extras {
-  margin-top: 10px;
-}
-
-.extra-pill {
-  display: inline-block;
-  background-color: #FFFFFF;
-  border: 1px solid #DEC9B2;
-  border-radius: 6px;
-  padding: 5px 10px;
-  font-size: 13px;
-  color: #4A3222;
-  margin-right: 8px;
-  margin-bottom: 4px;
+  line-height: 1.5;
 }
 
 /* ==================== SUBTABS & TIMERS ==================== */
 .subtab-bar {
-  margin-bottom: 14px;
+  margin-bottom: 16px;
 }
 
 .subtab-btn {
   display: inline-block;
   min-height: 40px;
-  padding: 8px 16px;
+  padding: 8px 18px;
   font-family: inherit;
   font-size: 14px;
-  font-weight: 600;
+  font-weight: 700;
   background-color: #EFE5D8;
-  color: #4A3222;
-  border: 1px solid #D8C7B4;
-  border-radius: 8px;
+  color: #4A3121;
+  border: 1px solid #D9C9B6;
+  border-radius: 20px;
   margin-right: 8px;
   margin-bottom: 6px;
   cursor: pointer;
@@ -390,9 +568,9 @@ html, body {
 }
 
 .subtab-btn.is-active {
-  background-color: #3B2314;
-  color: #FFFFFF;
-  border-color: #3B2314;
+  background-color: #26160D;
+  color: #FAF5EE;
+  border-color: #26160D;
 }
 
 .subtab-panel {
@@ -404,17 +582,19 @@ html, body {
 }
 
 .kasuya-display {
-  background-color: #2C1A0E;
+  background-color: #1F140E;
+  background-image: -webkit-linear-gradient(top, #24160F 0%, #190F0A 100%);
+  background-image: linear-gradient(to bottom, #24160F 0%, #190F0A 100%);
   color: #FFFFFF;
-  border-radius: 10px;
-  padding: 16px;
+  border-radius: 12px;
+  padding: 20px;
   margin-top: 8px;
-  margin-bottom: 12px;
+  margin-bottom: 14px;
 }
 
 .timer-clock-row {
   font-size: 0;
-  margin-bottom: 12px;
+  margin-bottom: 14px;
 }
 
 .clock-block {
@@ -426,49 +606,50 @@ html, body {
 
 .clock-label {
   display: block;
-  font-size: 12px;
+  font-size: 11px;
+  font-weight: 700;
   text-transform: uppercase;
-  color: #D4A373;
-  letter-spacing: 0.5px;
+  color: #D49A6A;
+  letter-spacing: 0.8px;
 }
 
 .clock-value {
   display: block;
-  font-size: 34px;
+  font-size: 38px;
   font-weight: 700;
   font-variant-numeric: tabular-nums;
 }
 
 .clock-accent {
-  color: #F4C07A;
+  color: #F4C386;
 }
 
 .progress-track {
   width: 100%;
   height: 10px;
-  background-color: #4A3222;
+  background-color: #3D271B;
   border-radius: 6px;
   overflow: hidden;
-  margin-bottom: 12px;
+  margin-bottom: 14px;
 }
 
 .progress-fill {
   height: 100%;
-  background-color: #D4A373;
+  background-color: #E3B284;
   width: 0%;
 }
 
 .current-step-box {
-  background-color: #3B2314;
-  border: 1px solid #5C3A24;
-  border-radius: 8px;
-  padding: 12px;
+  background-color: #321F15;
+  border: 1px solid #573826;
+  border-radius: 10px;
+  padding: 13px 15px;
   font-size: 15px;
-  color: #FBF8F3;
+  color: #FAF5EE;
 }
 
 .steps-list-wrap {
-  margin-top: 16px;
+  margin-top: 18px;
 }
 
 .steps-list {
@@ -478,37 +659,37 @@ html, body {
 }
 
 .steps-list li {
-  padding: 10px 12px;
+  padding: 11px 14px;
   border: 1px solid #E8DDD0;
-  border-radius: 8px;
+  border-radius: 10px;
   margin-bottom: 8px;
   font-size: 14px;
-  background-color: #FCF9F5;
+  background-color: #FAF6F0;
 }
 
 .steps-list li.is-current {
-  background-color: #FDF3E7;
-  border-color: #B86B2B;
-  font-weight: 600;
+  background-color: #FDF2E4;
+  border-color: #B5692D;
+  font-weight: 700;
 }
 
 .steps-list li.is-done {
-  background-color: #EEF5F0;
-  border-color: #A7CBB3;
-  color: #2E543C;
+  background-color: #EDF6F0;
+  border-color: #9FC7AC;
+  color: #254D35;
 }
 
 .free-clock-wrap {
   text-align: center;
-  padding: 20px 10px;
-  background-color: #2C1A0E;
+  padding: 26px 12px;
+  background-color: #1F140E;
   color: #FFFFFF;
-  border-radius: 10px;
-  margin-bottom: 14px;
+  border-radius: 12px;
+  margin-bottom: 16px;
 }
 
 .free-clock-value {
-  font-size: 48px;
+  font-size: 52px;
   font-weight: 700;
   letter-spacing: 1px;
 }
@@ -516,7 +697,7 @@ html, body {
 .free-bloom-info {
   margin: 8px 0 0 0;
   font-size: 15px;
-  color: #D4A373;
+  color: #E3B284;
 }
 
 /* ==================== GUIDE ==================== */
@@ -525,36 +706,33 @@ html, body {
   font-size: 0;
   margin-left: -6px;
   margin-right: -6px;
+  margin-top: 12px;
 }
 
-.guide-box {
+.guide-cards .guide-box {
   display: inline-block;
   vertical-align: top;
-  width: 33.333%;
-  padding: 0 6px;
-  margin-bottom: 12px;
-  font-size: 14px;
-}
-
-.guide-box > h3,
-.guide-box > p {
-  margin-left: 0;
-  margin-right: 0;
-}
-
-.guide-box {
-  background-color: #FCF9F5;
-  border: 1px solid #E8DDD0;
-  border-radius: 8px;
-  padding: 14px;
-  /* Ajusta largura considerando margem se não usar wrapper */
-}
-
-/* Wrapper limpo para 3 colunas com espaço */
-.guide-cards .guide-box {
   width: 31.5%;
   margin-left: 0.9%;
   margin-right: 0.9%;
+  margin-bottom: 12px;
+  background-color: #FAF6F0;
+  border: 1px solid #E6DACB;
+  border-radius: 12px;
+  padding: 16px;
+  font-size: 14px;
+}
+
+.roast-light {
+  border-top: 4px solid #D9A066 !important;
+}
+
+.roast-medium {
+  border-top: 4px solid #9B5A2A !important;
+}
+
+.roast-dark {
+  border-top: 4px solid #3B2314 !important;
 }
 
 .two-col .col-box {
@@ -564,31 +742,22 @@ html, body {
   margin-left: 0.9%;
   margin-right: 0.9%;
   margin-bottom: 12px;
-  background-color: #FCF9F5;
-  border: 1px solid #E8DDD0;
-  border-radius: 8px;
-  padding: 14px;
+  background-color: #FAF6F0;
+  border: 1px solid #E6DACB;
+  border-radius: 12px;
+  padding: 16px;
   font-size: 14px;
 }
 
 .temp-tag {
   display: inline-block;
-  background-color: #3B2314;
-  color: #FFFFFF;
+  background-color: #26160D;
+  color: #FAF5EE;
   font-weight: 700;
   font-size: 14px;
-  padding: 3px 10px;
+  padding: 4px 11px;
   border-radius: 6px;
   margin: 4px 0 8px 0;
-}
-
-.tip-banner {
-  background-color: #F7EFE5;
-  border-left: 4px solid #D4A373;
-  padding: 10px 14px;
-  border-radius: 6px;
-  font-size: 14px;
-  margin-top: 8px;
 }
 
 .clean-list {
@@ -597,13 +766,14 @@ html, body {
 }
 
 .clean-list li {
-  margin-bottom: 6px;
+  margin-bottom: 7px;
 }
 
 .table-wrap {
   width: 100%;
   overflow-x: auto;
   -webkit-overflow-scrolling: touch;
+  margin-top: 10px;
 }
 
 .guide-table {
@@ -615,46 +785,50 @@ html, body {
 .guide-table th,
 .guide-table td {
   text-align: left;
-  padding: 10px;
-  border-bottom: 1px solid #E8DDD0;
+  padding: 11px 12px;
+  border-bottom: 1px solid #EAE0D4;
 }
 
 .guide-table th {
   background-color: #F7EFE5;
-  color: #3B2314;
+  color: #26160D;
+  font-weight: 700;
 }
 
 /* ==================== NOTES ==================== */
 .sensory-section {
-  background-color: #FCF9F5;
-  border: 1px solid #E8DDD0;
-  border-radius: 8px;
-  padding: 12px 12px 4px 12px;
-  margin-bottom: 12px;
+  background-color: #FAF6F0;
+  border: 1px solid #E6DACB;
+  border-radius: 12px;
+  padding: 14px 14px 4px 14px;
+  margin-bottom: 14px;
 }
 
 .sensory-title {
   display: block;
-  font-size: 13px;
+  font-size: 12px;
   font-weight: 700;
-  color: #7A4B25;
-  margin-bottom: 8px;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  color: #A85D26;
+  margin-bottom: 10px;
 }
 
 .backup-actions {
   float: right;
+  padding-top: 6px;
 }
 
 .notes-list {
-  margin-top: 12px;
+  margin-top: 14px;
 }
 
 .note-item {
-  border: 1px solid #E8DDD0;
-  border-radius: 8px;
-  padding: 14px;
+  border: 1px solid #E6DACB;
+  border-radius: 12px;
+  padding: 16px;
   margin-bottom: 12px;
-  background-color: #FCF9F5;
+  background-color: #FAF6F0;
 }
 
 .note-item-head {
@@ -662,9 +836,10 @@ html, body {
 }
 
 .note-item-title {
-  font-size: 16px;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 17px;
   font-weight: 700;
-  color: #3B2314;
+  color: #26160D;
   margin: 0;
 }
 
@@ -683,57 +858,76 @@ html, body {
   background-color: #EFE5D8;
   color: #3B2314;
   font-size: 12px;
-  padding: 3px 8px;
+  font-weight: 600;
+  padding: 3px 9px;
   border-radius: 6px;
   margin-right: 6px;
-  margin-bottom: 4px;
+  margin-bottom: 5px;
 }
 
 .note-comments {
   margin: 6px 0 10px 0;
   font-size: 14px;
-  color: #2C1A0E;
+  color: #2A1B12;
   white-space: pre-line;
 }
 
 .empty-state {
   text-align: center;
-  padding: 24px 12px;
+  padding: 28px 12px;
   color: #7A6250;
   font-size: 14px;
 }
 
 .app-footer {
   text-align: center;
-  font-size: 12px;
-  color: #7A6250;
-  padding: 12px 0 24px 0;
+  font-size: 12.5px;
+  color: #7D6452;
+  padding: 8px 0 28px 0;
 }
 
 /* ==================== RESPONSIVE (MOBILE < 680px) ==================== */
 @media screen and (max-width: 680px) {
+  .brand-text h1 {
+    font-size: 22px;
+  }
+
+  .card {
+    padding: 16px;
+  }
+
   .calc-grid .field-group,
   .kasuya-config .field-group,
   .form-row .field-group,
   .sensory-section .form-row .field-group,
   .guide-cards .guide-box,
-  .two-col .col-box {
+  .two-col .col-box,
+  .recipe-card {
     display: block;
     width: 100%;
     margin-left: 0;
     margin-right: 0;
   }
 
+  .recipes-grid {
+    margin-left: 0;
+    margin-right: 0;
+  }
+
+  .header-left,
   .backup-actions {
     float: none;
+  }
+
+  .backup-actions {
     margin-top: 8px;
   }
 
   .clock-value {
-    font-size: 28px;
+    font-size: 30px;
   }
 
   .free-clock-value {
-    font-size: 40px;
+    font-size: 42px;
   }
 }
