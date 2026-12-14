@@ -314,15 +314,41 @@ html, body {
   padding-top: 3px;
 }
 
+.recipe-intro {
+  display: table;
+  width: 100%;
+  margin-bottom: 12px;
+}
+
+.recipe-illus {
+  display: table-cell;
+  vertical-align: middle;
+  width: 78px;
+  padding-right: 12px;
+}
+
+.recipe-illus svg {
+  display: block;
+  background-color: #FAF6F0;
+  border: 1px solid #EAE0D2;
+  border-radius: 12px;
+  padding: 4px;
+}
+
+.recipe-intro-text {
+  display: table-cell;
+  vertical-align: middle;
+}
+
 .recipe-card h3 {
-  margin: 0 0 6px 0;
+  margin: 0 0 5px 0;
   font-family: Georgia, "Times New Roman", serif;
   font-size: 20px;
   color: #26160D;
 }
 
 .recipe-desc {
-  margin: 0 0 12px 0;
+  margin: 0;
   font-size: 13.5px;
   color: #634C3B;
 }
