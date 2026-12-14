@@ -14,8 +14,8 @@ html, body {
   font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Helvetica, Arial, sans-serif;
   font-size: 16px;
   line-height: 1.55;
-  color: #2A1B12;
-  background-color: #F5EFE6;
+  color: #222220;
+  background-color: #EFEBE5;
   -webkit-text-size-adjust: 100%;
   -webkit-tap-highlight-color: transparent;
 }
@@ -35,12 +35,12 @@ html, body {
 
 /* ==================== HEADER & NAV ==================== */
 .app-header {
-  background-color: #1F140E;
-  background-image: -webkit-linear-gradient(top, #1A100B 0%, #2F1D13 100%);
-  background-image: linear-gradient(to bottom, #1A100B 0%, #2F1D13 100%);
-  color: #FAF5EE;
-  border-bottom: 1px solid #473022;
-  box-shadow: 0 4px 16px rgba(26, 16, 11, 0.22);
+  background-color: #1E1E1C;
+  background-image: -webkit-linear-gradient(top, #161614 0%, #2B2A27 100%);
+  background-image: linear-gradient(to bottom, #161614 0%, #2B2A27 100%);
+  color: #FAF8F3;
+  border-bottom: 1px solid #46443E;
+  box-shadow: 0 4px 16px rgba(22, 22, 20, 0.22);
 }
 
 .header-inner {
@@ -56,8 +56,8 @@ html, body {
   line-height: 46px;
   text-align: center;
   font-size: 24px;
-  background-color: #3D2618;
-  border: 1px solid #6E4930;
+  background-color: #35332E;
+  border: 1px solid #6B6757;
   border-radius: 12px;
   margin-right: 14px;
   color: #E8B88A;
@@ -73,7 +73,7 @@ html, body {
   font-size: 10px;
   font-weight: 700;
   letter-spacing: 1.6px;
-  color: #D49A6A;
+  color: #C9B26B;
   margin-bottom: 2px;
 }
 
@@ -90,11 +90,11 @@ html, body {
 .brand-sub {
   margin: 3px 0 0 0;
   font-size: 13px;
-  color: #CDB8A4;
+  color: #C9C5B8;
 }
 
 .tab-nav {
-  background-color: rgba(18, 10, 6, 0.45);
+  background-color: rgba(10, 10, 9, 0.45);
   border-top: 1px solid rgba(255, 255, 255, 0.06);
 }
 
@@ -111,7 +111,7 @@ html, body {
   background-color: transparent;
   border: 1px solid transparent;
   border-radius: 20px;
-  color: #D6C3B1;
+  color: #D2CEC1;
   font-family: inherit;
   font-size: 14px;
   font-weight: 600;
@@ -127,9 +127,9 @@ html, body {
 }
 
 .tab-btn.is-active {
-  color: #1F140E;
-  background-color: #E3B284;
-  border-color: #E3B284;
+  color: #1E1E1C;
+  background-color: #C9B26B;
+  border-color: #C9B26B;
 }
 
 /* ==================== MAIN & CARDS ==================== */
@@ -148,15 +148,15 @@ html, body {
 
 .card {
   background-color: #FFFFFF;
-  border: 1px solid #E6DACB;
+  border: 1px solid #DDD8CC;
   border-radius: 14px;
   padding: 22px;
   margin-bottom: 20px;
-  box-shadow: 0 4px 14px rgba(42, 27, 18, 0.06);
+  box-shadow: 0 4px 14px rgba(30, 30, 28, 0.06);
 }
 
 .card-featured {
-  border-top: 4px solid #B5692D;
+  border-top: 4px solid #9A8442;
 }
 
 .card-header {
@@ -178,12 +178,12 @@ html, body {
   font-size: 11px;
   font-weight: 700;
   letter-spacing: 1.4px;
-  color: #A85D26;
+  color: #9A8442;
   margin-bottom: 4px;
 }
 
 .kicker-light {
-  color: #E3B284;
+  color: #C9B26B;
 }
 
 .card h2 {
@@ -191,7 +191,7 @@ html, body {
   font-family: Georgia, "Times New Roman", serif;
   font-size: 22px;
   font-weight: 700;
-  color: #26160D;
+  color: #1E1E1C;
   line-height: 1.25;
 }
 
@@ -199,22 +199,22 @@ html, body {
   margin: 0 0 8px 0;
   font-family: Georgia, "Times New Roman", serif;
   font-size: 18px;
-  color: #26160D;
+  color: #1E1E1C;
 }
 
 .helper-text {
   margin: 0 0 16px 0;
   font-size: 14px;
-  color: #634C3B;
+  color: #5E5A50;
 }
 
 /* ==================== RECEITAS (ESPRESSO) ==================== */
 .card-espresso-banner {
-  background-color: #26170F;
-  background-image: -webkit-linear-gradient(135deg, #21140D 0%, #3A2316 100%);
-  background-image: linear-gradient(135deg, #21140D 0%, #3A2316 100%);
-  border: 1px solid #4A2E1E;
-  color: #FAF5EE;
+  background-color: #1E1E1C;
+  background-image: -webkit-linear-gradient(135deg, #1A1A18 0%, #34322D 100%);
+  background-image: linear-gradient(135deg, #1A1A18 0%, #34322D 100%);
+  border: 1px solid #46443E;
+  color: #FAF8F3;
 }
 
 .card-espresso-banner h2 {
@@ -224,7 +224,7 @@ html, body {
 .banner-text {
   margin: 6px 0 16px 0;
   font-size: 14px;
-  color: #DFCFC0;
+  color: #D9D5C8;
   line-height: 1.55;
 }
 
@@ -240,7 +240,7 @@ html, body {
   font-size: 13px;
   font-weight: 600;
   background-color: rgba(255, 255, 255, 0.08);
-  color: #E8D9C8;
+  color: #E4E0D3;
   border: 1px solid rgba(255, 255, 255, 0.16);
   border-radius: 20px;
   margin-right: 8px;
@@ -250,9 +250,9 @@ html, body {
 }
 
 .filter-btn.is-active {
-  background-color: #E3B284;
-  color: #1F140E;
-  border-color: #E3B284;
+  background-color: #C9B26B;
+  color: #1E1E1C;
+  border-color: #C9B26B;
 }
 
 .recipes-grid {
@@ -269,11 +269,11 @@ html, body {
   margin-right: 1%;
   margin-bottom: 18px;
   background-color: #FFFFFF;
-  border: 1px solid #E6DACB;
+  border: 1px solid #DDD8CC;
   border-radius: 14px;
   padding: 20px;
   font-size: 14px;
-  box-shadow: 0 4px 12px rgba(42, 27, 18, 0.05);
+  box-shadow: 0 4px 12px rgba(30, 30, 28, 0.05);
 }
 
 .recipe-card-top {
@@ -297,8 +297,8 @@ html, body {
 }
 
 .tag-hot {
-  background-color: #FBE9DC;
-  color: #9E4A16;
+  background-color: #FCE8D6;
+  color: #9A5200;
 }
 
 .tag-cold {
@@ -310,7 +310,7 @@ html, body {
   float: right;
   font-size: 12px;
   font-weight: 600;
-  color: #7D6452;
+  color: #7A766C;
   padding-top: 3px;
 }
 
@@ -329,8 +329,8 @@ html, body {
 
 .recipe-illus svg {
   display: block;
-  background-color: #FAF6F0;
-  border: 1px solid #EAE0D2;
+  background-color: #F7F4EE;
+  border: 1px solid #DDD8CC;
   border-radius: 12px;
   padding: 4px;
 }
@@ -344,25 +344,25 @@ html, body {
   margin: 0 0 5px 0;
   font-family: Georgia, "Times New Roman", serif;
   font-size: 20px;
-  color: #26160D;
+  color: #1E1E1C;
 }
 
 .recipe-desc {
   margin: 0;
   font-size: 13.5px;
-  color: #634C3B;
+  color: #5E5A50;
 }
 
 .recipe-specs {
   margin-bottom: 12px;
   padding-bottom: 10px;
-  border-bottom: 1px solid #EFE5D8;
+  border-bottom: 1px solid #E7E2D8;
 }
 
 .spec-pill {
   display: inline-block;
-  background-color: #F7EFE5;
-  color: #4A3121;
+  background-color: #EAE6DE;
+  color: #3F3D37;
   border: 1px solid #E6D7C5;
   font-size: 12px;
   font-weight: 600;
@@ -375,7 +375,7 @@ html, body {
 .recipe-steps {
   margin: 0;
   padding-left: 18px;
-  color: #362317;
+  color: #2F2E2A;
   font-size: 13.5px;
 }
 
@@ -395,7 +395,7 @@ html, body {
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.5px;
-  color: #5E4534;
+  color: #55524A;
   margin-bottom: 6px;
 }
 
@@ -409,9 +409,9 @@ html, body {
   padding: 10px 13px;
   font-family: inherit;
   font-size: 16px; /* Evita zoom automático no Safari iOS */
-  color: #2A1B12;
-  background-color: #FAF6F0;
-  border: 1px solid #D9C9B6;
+  color: #222220;
+  background-color: #F7F4EE;
+  border: 1px solid #CFCABD;
   border-radius: 10px;
   -webkit-appearance: none;
 }
@@ -425,9 +425,9 @@ html, body {
 .field-group select:focus,
 .field-group textarea:focus {
   outline: none;
-  border-color: #B5692D;
+  border-color: #9A8442;
   background-color: #FFFFFF;
-  box-shadow: 0 0 0 3px rgba(181, 105, 45, 0.14);
+  box-shadow: 0 0 0 3px rgba(154, 132, 66, 0.18);
 }
 
 .calc-grid,
@@ -462,16 +462,16 @@ html, body {
   display: inline-block;
   font-size: 13px;
   font-weight: 600;
-  color: #634C3B;
+  color: #5E5A50;
   margin-right: 8px;
   margin-bottom: 6px;
 }
 
 .chip-btn {
   display: inline-block;
-  background-color: #F5ECE0;
-  color: #3B2314;
-  border: 1px solid #DECBB5;
+  background-color: #EAE6DE;
+  color: #2B2A27;
+  border: 1px solid #CFCABD;
   border-radius: 20px;
   padding: 6px 14px;
   font-family: inherit;
@@ -485,8 +485,8 @@ html, body {
 
 .chip-btn:hover,
 .chip-btn:active {
-  background-color: #B5692D;
-  border-color: #B5692D;
+  background-color: #9A8442;
+  border-color: #9A8442;
   color: #FFFFFF;
 }
 
@@ -516,19 +516,19 @@ html, body {
 }
 
 .btn-primary {
-  background-color: #A85D26;
+  background-color: #F26B0A;
   color: #FFFFFF;
-  box-shadow: 0 2px 6px rgba(168, 93, 38, 0.25);
+  box-shadow: 0 2px 6px rgba(242, 107, 10, 0.28);
 }
 
 .btn-primary:hover:not(:disabled) {
-  background-color: #8F4D1D;
+  background-color: #D45A05;
 }
 
 .btn-secondary {
-  background-color: #F0E6D8;
-  color: #3B2314;
-  border-color: #D9C9B6;
+  background-color: #E7E2D8;
+  color: #2B2A27;
+  border-color: #CFCABD;
 }
 
 .btn-accent {
@@ -554,9 +554,9 @@ html, body {
 
 /* ==================== CALCULATOR RESULT ==================== */
 .result-box {
-  background-color: #FBF5EC;
-  border: 1px solid #E7D5BF;
-  border-left: 5px solid #B5692D;
+  background-color: #F4F0E8;
+  border: 1px solid #DDD3B5;
+  border-left: 5px solid #9A8442;
   border-radius: 10px;
   padding: 16px 18px;
   margin-top: 8px;
@@ -566,7 +566,7 @@ html, body {
   margin: 0;
   font-size: 17px;
   font-weight: 700;
-  color: #26160D;
+  color: #1E1E1C;
   white-space: pre-line;
   line-height: 1.5;
 }
@@ -583,9 +583,9 @@ html, body {
   font-family: inherit;
   font-size: 14px;
   font-weight: 700;
-  background-color: #EFE5D8;
-  color: #4A3121;
-  border: 1px solid #D9C9B6;
+  background-color: #E7E2D8;
+  color: #3F3D37;
+  border: 1px solid #CFCABD;
   border-radius: 20px;
   margin-right: 8px;
   margin-bottom: 6px;
@@ -594,9 +594,9 @@ html, body {
 }
 
 .subtab-btn.is-active {
-  background-color: #26160D;
-  color: #FAF5EE;
-  border-color: #26160D;
+  background-color: #1E1E1C;
+  color: #FAF8F3;
+  border-color: #1E1E1C;
 }
 
 .subtab-panel {
@@ -608,9 +608,9 @@ html, body {
 }
 
 .kasuya-display {
-  background-color: #1F140E;
-  background-image: -webkit-linear-gradient(top, #24160F 0%, #190F0A 100%);
-  background-image: linear-gradient(to bottom, #24160F 0%, #190F0A 100%);
+  background-color: #1E1E1C;
+  background-image: -webkit-linear-gradient(top, #2B2A27 0%, #161614 100%);
+  background-image: linear-gradient(to bottom, #2B2A27 0%, #161614 100%);
   color: #FFFFFF;
   border-radius: 12px;
   padding: 20px;
@@ -635,7 +635,7 @@ html, body {
   font-size: 11px;
   font-weight: 700;
   text-transform: uppercase;
-  color: #D49A6A;
+  color: #C9B26B;
   letter-spacing: 0.8px;
 }
 
@@ -647,13 +647,13 @@ html, body {
 }
 
 .clock-accent {
-  color: #F4C386;
+  color: #E6CF86;
 }
 
 .progress-track {
   width: 100%;
   height: 10px;
-  background-color: #3D271B;
+  background-color: #45423B;
   border-radius: 6px;
   overflow: hidden;
   margin-bottom: 14px;
@@ -661,17 +661,17 @@ html, body {
 
 .progress-fill {
   height: 100%;
-  background-color: #E3B284;
+  background-color: #C9B26B;
   width: 0%;
 }
 
 .current-step-box {
-  background-color: #321F15;
-  border: 1px solid #573826;
+  background-color: #35332E;
+  border: 1px solid #5A574E;
   border-radius: 10px;
   padding: 13px 15px;
   font-size: 15px;
-  color: #FAF5EE;
+  color: #FAF8F3;
 }
 
 .steps-list-wrap {
@@ -686,16 +686,16 @@ html, body {
 
 .steps-list li {
   padding: 11px 14px;
-  border: 1px solid #E8DDD0;
+  border: 1px solid #DDD8CC;
   border-radius: 10px;
   margin-bottom: 8px;
   font-size: 14px;
-  background-color: #FAF6F0;
+  background-color: #F7F4EE;
 }
 
 .steps-list li.is-current {
-  background-color: #FDF2E4;
-  border-color: #B5692D;
+  background-color: #F7F0DC;
+  border-color: #9A8442;
   font-weight: 700;
 }
 
@@ -708,7 +708,7 @@ html, body {
 .free-clock-wrap {
   text-align: center;
   padding: 26px 12px;
-  background-color: #1F140E;
+  background-color: #1E1E1C;
   color: #FFFFFF;
   border-radius: 12px;
   margin-bottom: 16px;
@@ -723,7 +723,7 @@ html, body {
 .free-bloom-info {
   margin: 8px 0 0 0;
   font-size: 15px;
-  color: #E3B284;
+  color: #C9B26B;
 }
 
 /* ==================== GUIDE ==================== */
@@ -742,8 +742,8 @@ html, body {
   margin-left: 0.9%;
   margin-right: 0.9%;
   margin-bottom: 12px;
-  background-color: #FAF6F0;
-  border: 1px solid #E6DACB;
+  background-color: #F7F4EE;
+  border: 1px solid #DDD8CC;
   border-radius: 12px;
   padding: 16px;
   font-size: 14px;
@@ -758,7 +758,7 @@ html, body {
 }
 
 .roast-dark {
-  border-top: 4px solid #3B2314 !important;
+  border-top: 4px solid #2B2A27 !important;
 }
 
 .two-col .col-box {
@@ -768,8 +768,8 @@ html, body {
   margin-left: 0.9%;
   margin-right: 0.9%;
   margin-bottom: 12px;
-  background-color: #FAF6F0;
-  border: 1px solid #E6DACB;
+  background-color: #F7F4EE;
+  border: 1px solid #DDD8CC;
   border-radius: 12px;
   padding: 16px;
   font-size: 14px;
@@ -777,8 +777,8 @@ html, body {
 
 .temp-tag {
   display: inline-block;
-  background-color: #26160D;
-  color: #FAF5EE;
+  background-color: #1E1E1C;
+  color: #FAF8F3;
   font-weight: 700;
   font-size: 14px;
   padding: 4px 11px;
@@ -812,19 +812,19 @@ html, body {
 .guide-table td {
   text-align: left;
   padding: 11px 12px;
-  border-bottom: 1px solid #EAE0D4;
+  border-bottom: 1px solid #DDD8CC;
 }
 
 .guide-table th {
-  background-color: #F7EFE5;
-  color: #26160D;
+  background-color: #EAE6DE;
+  color: #1E1E1C;
   font-weight: 700;
 }
 
 /* ==================== NOTES ==================== */
 .sensory-section {
-  background-color: #FAF6F0;
-  border: 1px solid #E6DACB;
+  background-color: #F7F4EE;
+  border: 1px solid #DDD8CC;
   border-radius: 12px;
   padding: 14px 14px 4px 14px;
   margin-bottom: 14px;
@@ -836,7 +836,7 @@ html, body {
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.8px;
-  color: #A85D26;
+  color: #9A8442;
   margin-bottom: 10px;
 }
 
@@ -850,11 +850,11 @@ html, body {
 }
 
 .note-item {
-  border: 1px solid #E6DACB;
+  border: 1px solid #DDD8CC;
   border-radius: 12px;
   padding: 16px;
   margin-bottom: 12px;
-  background-color: #FAF6F0;
+  background-color: #F7F4EE;
 }
 
 .note-item-head {
@@ -865,13 +865,13 @@ html, body {
   font-family: Georgia, "Times New Roman", serif;
   font-size: 17px;
   font-weight: 700;
-  color: #26160D;
+  color: #1E1E1C;
   margin: 0;
 }
 
 .note-item-meta {
   font-size: 13px;
-  color: #6B513E;
+  color: #66625A;
   margin: 4px 0 8px 0;
 }
 
@@ -881,8 +881,8 @@ html, body {
 
 .note-pill {
   display: inline-block;
-  background-color: #EFE5D8;
-  color: #3B2314;
+  background-color: #E7E2D8;
+  color: #2B2A27;
   font-size: 12px;
   font-weight: 600;
   padding: 3px 9px;
@@ -894,21 +894,21 @@ html, body {
 .note-comments {
   margin: 6px 0 10px 0;
   font-size: 14px;
-  color: #2A1B12;
+  color: #222220;
   white-space: pre-line;
 }
 
 .empty-state {
   text-align: center;
   padding: 28px 12px;
-  color: #7A6250;
+  color: #7A766C;
   font-size: 14px;
 }
 
 .app-footer {
   text-align: center;
   font-size: 12.5px;
-  color: #7D6452;
+  color: #7A766C;
   padding: 8px 0 28px 0;
 }
 

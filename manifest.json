@@ -3,8 +3,8 @@
   "short_name": "My Coffee",
   "start_url": "./index.html",
   "display": "standalone",
-  "background_color": "#FBF8F3",
-  "theme_color": "#3B2314",
+  "background_color": "#EFEBE5",
+  "theme_color": "#1E1E1C",
   "icons": [
     {
       "src": "icons/icon-192x192.png",
