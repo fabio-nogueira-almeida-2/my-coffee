@@ -505,12 +505,16 @@
             <div id="kasuya-current-step" class="current-step-box">
               Pronto para iniciar: <strong>20g</strong> de café &rarr; <strong>300 ml</strong> de água.
             </div>
+            <div class="timer-status-bar">
+              <span id="kasuya-wakelock-status" class="timer-status-pill">Tela ativa: aguardando</span>
+            </div>
           </div>
 
           <div class="actions-row">
             <button type="button" id="kasuya-start-btn" class="btn btn-primary">Iniciar</button>
             <button type="button" id="kasuya-pause-btn" class="btn btn-secondary" disabled>Pausar</button>
             <button type="button" id="kasuya-reset-btn" class="btn btn-secondary">Zerar</button>
+            <button type="button" id="kasuya-sound-btn" class="btn btn-secondary" aria-pressed="true">Som: Ligado</button>
           </div>
 
           <div class="steps-list-wrap">
@@ -530,6 +534,9 @@
           <div class="free-clock-wrap">
             <div id="free-clock-display" class="free-clock-value">00:00</div>
             <p id="free-bloom-display" class="free-bloom-info">Bloom marcado: —</p>
+            <div class="timer-status-bar">
+              <span id="free-wakelock-status" class="timer-status-pill">Tela ativa: aguardando</span>
+            </div>
           </div>
           <div class="actions-row">
             <button type="button" id="free-start-btn" class="btn btn-primary">Iniciar</button>

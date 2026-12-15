@@ -674,6 +674,32 @@ html, body {
   color: #FAF8F3;
 }
 
+.current-step-box.is-phase-flash {
+  background-color: #5C4D22;
+  border-color: #F26B0A;
+}
+
+.timer-status-bar {
+  margin-top: 10px;
+}
+
+.timer-status-pill {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 600;
+  color: #C9C5B8;
+  background-color: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 14px;
+  padding: 3px 10px;
+}
+
+.timer-status-pill.is-wakelock-on {
+  color: #FAF8F3;
+  background-color: #2E6446;
+  border-color: #3E825C;
+}
+
 .steps-list-wrap {
   margin-top: 18px;
 }

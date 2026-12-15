@@ -1,4 +1,5 @@
 /* My Coffee — Timers (Tetsu Kasuya 4:6 Guiado + Cronômetro Livre)
+ * Inclui alertas sonoros por fase (Web Audio API) e bloqueio de descanso de tela (Wake Lock API + fallback).
  * Escrito em ES5 puro para compatibilidade total com Safari 9 (iPad Mini 1).
  */
 (function (window) {
@@ -10,6 +11,201 @@
     var mStr = mins < 10 ? "0" + mins : String(mins);
     var sStr = secs < 10 ? "0" + secs : String(secs);
     return mStr + ":" + sStr;
+  }
+
+  /* ==================== AUDIO (WEB AUDIO API — ES5) ==================== */
+  var audioCtx = null;
+  var soundEnabled = true;
+
+  function getAudioContext() {
+    if (audioCtx) { return audioCtx; }
+    var Ctx = window.AudioContext || window.webkitAudioContext;
+    if (!Ctx) { return null; }
+    try {
+      audioCtx = new Ctx();
+    } catch (e) {
+      audioCtx = null;
+    }
+    return audioCtx;
+  }
+
+  function unlockAudio() {
+    var ctx = getAudioContext();
+    if (!ctx) { return; }
+    try {
+      if (ctx.state === "suspended" && typeof ctx.resume === "function") {
+        ctx.resume();
+      }
+      // Buffer silencioso curto para desbloquear áudio no iOS Safari
+      var buffer = ctx.createBuffer(1, 1, 22050);
+      var source = ctx.createBufferSource();
+      source.buffer = buffer;
+      source.connect(ctx.destination);
+      if (typeof source.start === "function") {
+        source.start(0);
+      } else if (typeof source.noteOn === "function") {
+        source.noteOn(0);
+      }
+    } catch (e) {
+      // Ignora caso o navegador bloqueie áudio
+    }
+  }
+
+  function playTone(freq, offsetSec, durationSec, volume) {
+    if (!soundEnabled) { return; }
+    var ctx = getAudioContext();
+    if (!ctx) { return; }
+    try {
+      if (ctx.state === "suspended" && typeof ctx.resume === "function") {
+        ctx.resume();
+      }
+      var now = ctx.currentTime + (offsetSec || 0);
+      var osc = ctx.createOscillator();
+      var gain = ctx.createGain();
+      osc.type = "sine";
+      osc.frequency.value = freq;
+
+      gain.gain.setValueAtTime(0.0001, now);
+      gain.gain.linearRampToValueAtTime(volume || 0.25, now + 0.02);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + durationSec);
+
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(now);
+      osc.stop(now + durationSec + 0.02);
+    } catch (e) {
+      // Fallback silencioso
+    }
+  }
+
+  function playStartChime() {
+    playTone(660, 0, 0.22, 0.22);
+  }
+
+  function playPhaseChime() {
+    playTone(880, 0, 0.22, 0.28);
+    playTone(1174.66, 0.24, 0.32, 0.28);
+    if (window.navigator && typeof window.navigator.vibrate === "function") {
+      try {
+        window.navigator.vibrate([120, 60, 120]);
+      } catch (e) {}
+    }
+  }
+
+  function playFinishChime() {
+    playTone(523.25, 0, 0.22, 0.28);
+    playTone(659.25, 0.22, 0.22, 0.28);
+    playTone(783.99, 0.44, 0.45, 0.30);
+    if (window.navigator && typeof window.navigator.vibrate === "function") {
+      try {
+        window.navigator.vibrate([180, 80, 180, 80, 260]);
+      } catch (e) {}
+    }
+  }
+
+  /* ==================== KEEP AWAKE (WAKE LOCK + FALLBACK) ==================== */
+  var wakeLockSentinel = null;
+  var wakeKeepAliveInterval = null;
+  var kWakeStatusEl = document.getElementById("kasuya-wakelock-status");
+  var freeWakeStatusEl = document.getElementById("free-wakelock-status");
+
+  function setWakeStatusUI(text, isOn) {
+    var cls = isOn ? "timer-status-pill is-wakelock-on" : "timer-status-pill";
+    if (kWakeStatusEl) {
+      kWakeStatusEl.innerHTML = text;
+      kWakeStatusEl.className = cls;
+    }
+    if (freeWakeStatusEl) {
+      freeWakeStatusEl.innerHTML = text;
+      freeWakeStatusEl.className = cls;
+    }
+  }
+
+  function isAnyTimerRunning() {
+    return (kInterval !== null) || (freeInterval !== null);
+  }
+
+  function startSilentKeepAlive() {
+    if (wakeKeepAliveInterval) { return; }
+    // Mantém o contexto de áudio acordado periodicamente em dispositivos antigos (ex: iPad Mini 1 / Safari 9)
+    wakeKeepAliveInterval = window.setInterval(function () {
+      if (!isAnyTimerRunning()) { return; }
+      var ctx = getAudioContext();
+      if (!ctx) { return; }
+      try {
+        var buffer = ctx.createBuffer(1, 1, 22050);
+        var src = ctx.createBufferSource();
+        src.buffer = buffer;
+        src.connect(ctx.destination);
+        if (typeof src.start === "function") {
+          src.start(0);
+        }
+      } catch (e) {}
+    }, 20000);
+  }
+
+  function stopSilentKeepAlive() {
+    if (wakeKeepAliveInterval) {
+      window.clearInterval(wakeKeepAliveInterval);
+      wakeKeepAliveInterval = null;
+    }
+  }
+
+  function requestWakeLock() {
+    unlockAudio();
+    startSilentKeepAlive();
+
+    if (window.navigator && window.navigator.wakeLock && typeof window.navigator.wakeLock.request === "function") {
+      try {
+        var req = window.navigator.wakeLock.request("screen");
+        if (req && typeof req.then === "function") {
+          req.then(function (sentinel) {
+            if (!isAnyTimerRunning()) {
+              if (sentinel && typeof sentinel.release === "function") {
+                try { sentinel.release(); } catch (e) {}
+              }
+              setWakeStatusUI("Tela ativa: aguardando", false);
+              return;
+            }
+            wakeLockSentinel = sentinel;
+            setWakeStatusUI("Tela ativa: ligada", true);
+            if (sentinel && typeof sentinel.addEventListener === "function") {
+              sentinel.addEventListener("release", function () {
+                wakeLockSentinel = null;
+                if (!isAnyTimerRunning()) {
+                  setWakeStatusUI("Tela ativa: aguardando", false);
+                }
+              });
+            }
+          }, function () {
+            setWakeStatusUI("Tela ativa: modo compatível", true);
+          });
+          return;
+        }
+      } catch (e) {
+        // Segue para modo compatível
+      }
+    }
+
+    setWakeStatusUI("Tela ativa: modo compatível", true);
+  }
+
+  function releaseWakeLockIfIdle() {
+    if (isAnyTimerRunning()) { return; }
+    stopSilentKeepAlive();
+    if (wakeLockSentinel && typeof wakeLockSentinel.release === "function") {
+      try {
+        wakeLockSentinel.release();
+      } catch (e) {}
+      wakeLockSentinel = null;
+    }
+    setWakeStatusUI("Tela ativa: aguardando", false);
+  }
+
+  function handleVisibilityChange() {
+    if (document.visibilityState === "visible" && isAnyTimerRunning() && !wakeLockSentinel) {
+      requestWakeLock();
+    }
   }
 
   /* ==================== 1. TETSU KASUYA 4:6 ==================== */
@@ -24,11 +220,25 @@
   var kStartBtn = document.getElementById("kasuya-start-btn");
   var kPauseBtn = document.getElementById("kasuya-pause-btn");
   var kResetBtn = document.getElementById("kasuya-reset-btn");
+  var kSoundBtn = document.getElementById("kasuya-sound-btn");
 
   var kSteps = [];
   var kElapsed = 0;
   var kInterval = null;
   var kTotalDuration = 210; // 3:30 padrão para 5 despejos
+  var kLastStepIndex = -1;
+  var kFlashTimeout = null;
+
+  function flashCurrentStep() {
+    if (!kCurrentStepEl) { return; }
+    kCurrentStepEl.className = "current-step-box is-phase-flash";
+    if (kFlashTimeout) {
+      window.clearTimeout(kFlashTimeout);
+    }
+    kFlashTimeout = window.setTimeout(function () {
+      kCurrentStepEl.className = "current-step-box";
+    }, 1200);
+  }
 
   function buildKasuyaPlan() {
     var coffee = parseFloat(kCoffeeInput.value);
@@ -41,15 +251,12 @@
     var flavor = kFlavorSelect.value;
     var p1, p2;
     if (flavor === "sweet") {
-      // 1º despejo menor (~42%), 2º despejo maior (~58%)
       p1 = Math.round(first40 * 0.4167);
       p2 = first40 - p1;
     } else if (flavor === "bright") {
-      // 1º despejo maior (~58%), 2º despejo menor (~42%)
       p1 = Math.round(first40 * 0.5833);
       p2 = first40 - p1;
     } else {
-      // Equilibrado (50% / 50%)
       p1 = Math.round(first40 / 2);
       p2 = first40 - p1;
     }
@@ -130,7 +337,6 @@
         "Adicione <strong>+" + current.amount + " ml</strong> (total na balança: <strong>" + current.accumulated + " ml</strong>)";
     }
 
-    // Atualiza lista de passos
     var html = "";
     var i;
     for (i = 0; i < kSteps.length; i++) {
@@ -158,6 +364,8 @@
 
   function startKasuya() {
     if (kInterval) { return; }
+    unlockAudio();
+
     kCoffeeInput.disabled = true;
     kFlavorSelect.disabled = true;
     kStrengthSelect.disabled = true;
@@ -166,17 +374,42 @@
 
     if (kElapsed >= kTotalDuration) {
       kElapsed = 0;
+      kLastStepIndex = -1;
     }
 
-    renderKasuyaState();
+    var initialIdx = getActiveStepIndex(kElapsed);
+    if (kElapsed === 0) {
+      kLastStepIndex = 0;
+      playStartChime();
+      flashCurrentStep();
+    } else {
+      kLastStepIndex = initialIdx;
+    }
+
     kInterval = window.setInterval(function () {
       kElapsed += 1;
+
       if (kElapsed >= kTotalDuration) {
         kElapsed = kTotalDuration;
+        playFinishChime();
+        flashCurrentStep();
         pauseKasuya();
+        renderKasuyaState();
+        return;
       }
+
+      var newIdx = getActiveStepIndex(kElapsed);
+      if (newIdx !== kLastStepIndex) {
+        kLastStepIndex = newIdx;
+        playPhaseChime();
+        flashCurrentStep();
+      }
+
       renderKasuyaState();
     }, 1000);
+
+    requestWakeLock();
+    renderKasuyaState();
   }
 
   function pauseKasuya() {
@@ -186,15 +419,29 @@
     }
     kStartBtn.disabled = false;
     kPauseBtn.disabled = true;
+    releaseWakeLockIfIdle();
   }
 
   function resetKasuya() {
     pauseKasuya();
     kElapsed = 0;
+    kLastStepIndex = -1;
     kCoffeeInput.disabled = false;
     kFlavorSelect.disabled = false;
     kStrengthSelect.disabled = false;
     buildKasuyaPlan();
+  }
+
+  function toggleSound() {
+    soundEnabled = !soundEnabled;
+    if (kSoundBtn) {
+      kSoundBtn.innerHTML = soundEnabled ? "Som: Ligado" : "Som: Desligado";
+      kSoundBtn.setAttribute("aria-pressed", soundEnabled ? "true" : "false");
+    }
+    if (soundEnabled) {
+      unlockAudio();
+      playStartChime();
+    }
   }
 
   /* ==================== 2. CRONÔMETRO LIVRE ==================== */
@@ -220,6 +467,7 @@
       freeInterval = null;
       freeStartBtn.innerHTML = "Retomar";
       freeBloomBtn.disabled = true;
+      releaseWakeLockIfIdle();
     } else {
       freeStartBtn.innerHTML = "Pausar";
       freeBloomBtn.disabled = false;
@@ -227,6 +475,7 @@
         freeElapsed += 1;
         renderFreeClock();
       }, 1000);
+      requestWakeLock();
     }
   }
 
@@ -244,11 +493,11 @@
     freeBloomSec = null;
     freeStartBtn.innerHTML = "Iniciar";
     freeBloomBtn.disabled = true;
+    releaseWakeLockIfIdle();
     renderFreeClock();
   }
 
   function initTimers() {
-    // Subtabs
     var subBtns = document.querySelectorAll(".subtab-btn");
     var i;
     for (i = 0; i < subBtns.length; i++) {
@@ -275,6 +524,9 @@
     kStartBtn.addEventListener("click", startKasuya);
     kPauseBtn.addEventListener("click", pauseKasuya);
     kResetBtn.addEventListener("click", resetKasuya);
+    if (kSoundBtn) {
+      kSoundBtn.addEventListener("click", toggleSound);
+    }
     buildKasuyaPlan();
 
     // Free clock listeners
@@ -293,6 +545,8 @@
       }
     });
     renderFreeClock();
+
+    document.addEventListener("visibilitychange", handleVisibilityChange);
   }
 
   window.MyCoffee.initTimers = initTimers;
